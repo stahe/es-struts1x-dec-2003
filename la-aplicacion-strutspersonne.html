@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/la-aplicacion-strutspersonne.html">
       
       
-        <link rel="prev" href="informacion-general.html">
+        <link rel="prev" href="generalidades.html">
       
       
         <link rel="next" href="procesamiento-del-formulario-por-parte-del-controlador.html">
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -303,14 +305,14 @@
   
   
     <li class="md-nav__item">
-      <a href="informacion-general.html" class="md-nav__link">
+      <a href="generalidades.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -390,10 +392,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#21-como-funciona-la-aplicacion" class="md-nav__link">
+  <a href="#21-el-funcionamiento-de-la-aplicacion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1. Cómo funciona la aplicación
+        2.1. El funcionamiento de la aplicación
       
     </span>
   </a>
@@ -412,10 +414,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#23-compilacion-de-las-clases-necesarias-para-la-aplicacion-struts" class="md-nav__link">
+  <a href="#23-compilar-las-clases-necesarias-para-la-aplicacion-struts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.3. Compilación de las clases necesarias para la aplicación Struts
+        2.3. Compilar las clases necesarias para la aplicación Struts
       
     </span>
   </a>
@@ -446,10 +448,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#242-comprobacion-de-la-vista-errorspersonjsp" class="md-nav__link">
+  <a href="#242-prueba-de-la-vista-erreurspersonnejsp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.4.2. Comprobación de la vista errors.person.jsp
+        2.4.2. Prueba de la vista erreurs.personne.jsp
       
     </span>
   </a>
@@ -468,10 +470,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#244-comprobacion-de-la-vista-reponsepersonnejsp" class="md-nav__link">
+  <a href="#244-prueba-de-la-vista-reponsepersonnejsp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.4.4. Comprobación de la vista reponse.personne.jsp
+        2.4.4. Prueba de la vista reponse.personne.jsp
       
     </span>
   </a>
@@ -666,14 +668,14 @@
   
   
     <li class="md-nav__item">
-      <a href="creacion-de-un-complemento.html" class="md-nav__link">
+      <a href="creacion-de-un-plugin.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Creación de un complemento
+    8. Creación de un plugin
   
 
     
@@ -693,14 +695,14 @@
   
   
     <li class="md-nav__item">
-      <a href="trabajar-con-una-fuente-de-datos.html" class="md-nav__link">
+      <a href="aprovechamiento-de-una-fuente-de-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -758,116 +760,116 @@
 
 
 <h1 id="2-la-aplicacion-strutspersonne">2. <span style="color: #365f91">La aplicación strutspersonne</span></h1>
-<p>Hemos implementado una aplicación «<strong>person</strong>» utilizando el método tradicional: servlets y páginas JSP. Ahora proponemos introducir Struts utilizando esta misma aplicación.</p>
-<h2 id="21-como-funciona-la-aplicacion">2.1. <span style="color: #4f81bd">Cómo funciona la aplicación</span></h2>
-<p>Repasemos cómo funciona la aplicación <strong>«person»</strong> que hemos desarrollado. Consta de:</p>
+<p>Hemos tratado, mediante el método clásico, servlet y páginas JSP, una aplicación <strong>de personas</strong>. Nos proponemos introducir Struts con esta misma aplicación.</p>
+<h2 id="21-el-funcionamiento-de-la-aplicacion">2.1. <span style="color: #4f81bd">El funcionamiento de la aplicación</span></h2>
+<p>Recordemos aquí el funcionamiento de la aplicación <strong>«persona»</strong> que hemos desarrollado. Está compuesta por:</p>
 <ul>
-  <li>un servlet <b>principal</b>. Este se encarga de toda la lógica de la aplicación.
+  <li>un servlet <b>principal</b>. Este es el que se encarga de toda la lógica de la aplicación.
   </li>
-  <li>tres páginas JSP: <b>formulaire.personne.jsp</b>, <b>reponse.personne.jsp </b>y <b>erreurs.personne.jsp</b>
+  <li>de tres páginas JSP: <b>formulaire.personne.jsp</b>, <b>reponse.personne.jsp</b>, <b>erreurs.personne.jsp</b>
   </li>
 </ul>
 
-<p>La aplicación funciona de la siguiente manera. Se puede acceder a ella a través de la URL <strong>http://localhost:8080/personne/main</strong>. En esta URL, se muestra un formulario proporcionado por la página <strong>formulaire.personne.jsp</strong>:</p>
-<p><img src="images/1000000000000181000000EE943A5129.png" width="385" height="238" style="width:10.185cm;height:6.295cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000181000000EE943A5129.png" /></p>
-<p>El usuario <strong>rellena</strong> el formulario y hace clic en el botón [Enviar]. El botón [Restablecer] es un botón <strong>de restablecimiento</strong>, lo que significa que restaura el documento al estado en el que se recibió. El botón [Eliminar] es un <strong>botón</strong> estándar. El usuario debe proporcionar un nombre y una edad válidos. Si no es así, se le envía una página de error a través de la página JSP <strong>erreurs.personne.jsp</strong>. A continuación se muestran algunos ejemplos:</p>
+<p>El funcionamiento de la aplicación es el siguiente. Se puede acceder a ella a través de la URL URL <strong>http://localhost:8080/personne/main</strong>. En esta dirección, se obtiene un formulario proporcionado por la <strong>página</strong>:</p>
+<p><img src="images/1000000000000181000000EE943A5129.png" width="385" height="238" style="width:10.185cm;height:6.297cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000181000000EE943A5129.png" /></p>
+<p>El usuario rellena el formulario y pulsa el botón [Envoyer] de tipo <strong>submit</strong>. El botón [Rétablir] es de tipo <strong>reset</strong>, c.a.d, y devuelve el documento al estado en el que se recibió. El botón [Effacer] es de tipo <strong>button</strong>. El usuario debe proporcionar un nombre y una edad válidos. Si no es así, se le envía una página de errores mediante la página JSP <strong>erreurs.personne.jsp</strong>. A continuación se muestran algunos ejemplos:</p>
 <p><strong>Intercambio n.º 1</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>solicitud
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>demande
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>respuesta
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>réponse
 </code></pre></div>
-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011C000000F7CB15923D.png" width="284" height="247" style="display:inline-block; margin:4px;width:7.512cm;height:6.533cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C000000F7CB15923D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019E0000008BA0C7AA85.png" width="414" height="139" style="display:inline-block; margin:4px;width:10.952cm;height:3.678cm;" class="odt-zoomable" data-zoom-src="images/100000000000019E0000008BA0C7AA85.png" /></td></tr></table>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011C000000F7CB15923D.png" width="284" height="247" style="display:inline-block; margin:4px;width:7.512cm;height:6.535cm;" class="odt-zoomable" data-zoom-src="images/100000000000011C000000F7CB15923D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000019E0000008BA0C7AA85.png" width="414" height="139" style="display:inline-block; margin:4px;width:10.952cm;height:3.678cm;" class="odt-zoomable" data-zoom-src="images/100000000000019E0000008BA0C7AA85.png" /></td></tr></table>
 
-<p>Si haces clic en el enlace [Volver al formulario], encontrarás el formulario tal y como lo dejaste:</p>
+<p>Si seguimos el enlace [Retour au formulaire], lo encontramos tal y como lo dejamos:</p>
 <p><strong>Intercambio n.º 2</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>solicitud
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>demande
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>respuesta
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>réponse
 </code></pre></div>
-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000019700000097ECADF2E2.png" width="407" height="151" style="display:inline-block; margin:4px;width:10.767cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/100000000000019700000097ECADF2E2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000101000000B3BA43B161.png" width="257" height="179" style="display:inline-block; margin:4px;width:6.8cm;height:4.736cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000B3BA43B161.png" /></td></tr></table>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000019700000097ECADF2E2.png" width="407" height="151" style="display:inline-block; margin:4px;width:10.767cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/100000000000019700000097ECADF2E2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000101000000B3BA43B161.png" width="257" height="179" style="display:inline-block; margin:4px;width:6.8cm;height:4.736cm;" class="odt-zoomable" data-zoom-src="images/1000000000000101000000B3BA43B161.png" /></td></tr></table>
 
-<p>Si el usuario envía datos válidos, la aplicación envía una respuesta a través de la página JSP <strong>reponse.personne.jsp</strong>.</p>
+<p>Si el usuario envía datos correctos, la aplicación le envía una respuesta a través de la página JSP <strong>reponse.personne.jsp</strong>.</p>
 <p><strong>Intercambio n.º 1</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>solicitud
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>demande
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>respuesta
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>réponse
 </code></pre></div>
-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000F6000000B4C2BD6142.png" width="246" height="180" style="display:inline-block; margin:4px;width:6.509cm;height:4.763cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000B4C2BD6142.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000DB000000AE9A49ACD9.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.794cm;height:4.604cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DB000000AE9A49ACD9.png" /></td></tr></table>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F6000000B4C2BD6142.png" width="246" height="180" style="display:inline-block; margin:4px;width:6.509cm;height:4.763cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F6000000B4C2BD6142.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000DB000000AE9A49ACD9.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.794cm;height:4.604cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DB000000AE9A49ACD9.png" /></td></tr></table>
 
-<p>Si haces clic en el enlace [Volver al formulario], encontrarás el formulario tal y como lo dejaste:</p>
+<p>Si seguimos el enlace [Retour au formulaire], lo encontramos tal y como lo dejamos:</p>
 <p><strong>Intercambio n.º 2</strong></p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>solicitud
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>demande
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>respuesta
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>réponse
 </code></pre></div>
-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000DC000000B87D1CA95C.png" width="220" height="184" style="display:inline-block; margin:4px;width:5.821cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DC000000B87D1CA95C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000102000000BFE8C1AA58.png" width="258" height="191" style="display:inline-block; margin:4px;width:6.826cm;height:5.054cm;" class="odt-zoomable" data-zoom-src="images/1000000000000102000000BFE8C1AA58.png" /></td></tr></table>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000DC000000B87D1CA95C.png" width="220" height="184" style="display:inline-block; margin:4px;width:5.821cm;height:4.868cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DC000000B87D1CA95C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000102000000BFE8C1AA58.png" width="258" height="191" style="display:inline-block; margin:4px;width:6.826cm;height:5.054cm;" class="odt-zoomable" data-zoom-src="images/1000000000000102000000BFE8C1AA58.png" /></td></tr></table>
 
 <h2 id="22-la-arquitectura-struts-de-la-aplicacion">2.2. <span style="color: #4f81bd">La arquitectura Struts de la aplicación</span></h2>
 <p>Adoptaremos la siguiente arquitectura Struts:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005340000027B494721AE.png" width="643" height="306" style="display:inline-block; margin:4px;width:17cm;height:8.103cm;" class="odt-zoomable" data-zoom-src="images/10000000000005340000027B494721AE.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005340000027B494721AE.png" width="643" height="306" style="display:inline-block; margin:4px;width:17cm;height:8.105cm;" class="odt-zoomable" data-zoom-src="images/10000000000005340000027B494721AE.png" /></td></tr></table>
 
 <ul>
   <li>Habrá tres vistas 
   </li>
-  <li>El controlador será el proporcionado por Struts
+  <li>el controlador será el proporcionado por Struts
   </li>
-  <li><b>FormBean </b>es la clase encargada de almacenar los valores del formulario presentado por la vista <b>form.person.jsp</b>
+  <li><b>FormulaireBean </b>es la clase encargada de almacenar los valores del formulario presentado por la vista <b>formulaire.personne.jsp</b>
   </li>
-  <li><b>FormAction </b>es la clase encargada de procesar los valores de <b>FormBean </b>y especificar la página de respuesta que se debe enviar: 
+  <li><b>FormulaireAction </b>es la clase encargada de procesar los valores de <b>FormulaireBean </b>e indicar la página de respuesta que se debe enviar: 
     <ul>
-      <li>la vista<b> errors.person.jsp </b>si los datos del formulario son incorrectos
+      <li>la vista <b>erreurs.personne.jsp </b>si los datos del formulario son erróneos
       </li>
-      <li>la vista<b> reponse.personne.jsp </b>en caso contrario
+      <li>la vista <b>reponse.personne.jsp </b>en caso contrario
       </li>
     </ul>
   </li>
 </ul>
 
-<p>Para el desarrollador, la tarea consiste en escribir el código:</p>
+<p>Para el desarrollador, el trabajo consiste en escribir el código:</p>
 <ul>
-  <li>las tres vistas
+  <li>de las tres vistas
   </li>
-  <li>el <b>FormBean </b>asociado al formulario
+  <li>del bean <b>FormulaireBean </b>asociado al formulario
   </li>
-  <li>la clase <b>FormAction </b>responsable de procesar el formulario
+  <li>de la clase <b>FormulaireAction </b>encargada de procesar el formulario
   </li>
 </ul>
 
-<h2 id="23-compilacion-de-las-clases-necesarias-para-la-aplicacion-struts">2.3. <span style="color: #4f81bd">Compilación de las clases necesarias para la aplicación Struts</span></h2>
-<p>Para compilar las clases necesarias para nuestra aplicación, utilizaremos JBuilder. JBuilder funciona con un JDK que no contiene las clases necesarias para las aplicaciones Struts. Podemos configurar JBuilder de la siguiente manera:</p>
+<h2 id="23-compilar-las-clases-necesarias-para-la-aplicacion-struts">2.3. <span style="color: #4f81bd">Compilar las clases necesarias para la aplicación Struts</span></h2>
+<p>Para compilar las clases necesarias para nuestra aplicación, utilizaremos JBuilder. Este trabaja con un JDK en el que no se encuentran las clases necesarias para las aplicaciones Struts. Podemos configurar JBuilder de la siguiente manera:</p>
 <ul>
-<li>Herramientas / Configurar JDK</li>
+<li>option Herramientas (Tools) /Configurar JDKs (Configurar JDK)</li>
 </ul>
 <p><img src="images/10000000000001A3000001AA2F602FA8.png" width="419" height="426" style="width:11.084cm;height:11.269cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A3000001AA2F602FA8.png" /></p>
 <ul>
-<li>Utilice el botón [Añadir] para añadir los archivos .jar proporcionados por Struts a los archivos de clases de JBuilder. Si ha extraído el archivo de Struts en su disco, puede añadir todos los archivos .jar de la carpeta <strong>&lt;struts&gt;/lib</strong> a JBuilder:</li>
+<li>Utilice el botón [Add/Ajouter] para añadir a los archivos de clases de JBuilder los archivos .jar proporcionados por Struts. Si se ha descomprimido el archivo de Struts en el disco, se podrán añadir a JBuilder todos los archivos .jar de la carpeta <strong>&lt;struts&gt;/lib</strong>:</li>
 </ul>
 <p><img src="images/100000000000016F0000011E3E8ECBF9.png" width="367" height="286" style="width:9.708cm;height:7.565cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016F0000011E3E8ECBF9.png" /></p>
-<p>Puede añadir todos los archivos .jar anteriores a los archivos de JBuilder. Ya hemos visto que Tomcat también necesita acceder a los archivos de Struts. Para Tomcat 4.x, puede colocar los archivos .jar de Struts en <strong>&lt;tomcat4&gt;\common\lib</strong>. Para Tomcat 5.x, puede colocarlos en <strong>&lt;tomcat5&gt;\shared\lib</strong>. A continuación, puede configurar JBuilder para que localice los archivos .jar de Struts en la misma ubicación que Tomcat. Esto es lo que se hizo en la captura de pantalla que muestra los archivos .jar de JBuilder mencionados anteriormente. Se tomaron de <strong>&lt;tomcat5&gt;\shared\lib.</strong></p>
-<p>Por lo tanto, si JBuilder informa de que no puede encontrar una clase de Struts al compilar una clase, compruebe dos cosas:</p>
+<p>Se pueden añadir a los archivos de JBuilder todos los archivos .jar mencionados anteriormente. Ya hemos visto que Tomcat también necesita tener acceso a los archivos de Struts. Para Tomcat 4.x, se pueden colocar los archivos .jar de Struts en <strong>&lt;tomcat4&gt;\common\lib</strong>. Para Tomcat 5.x, se pueden colocar en <strong>&lt;tomcat5&gt;\shared\lib</strong>. A continuación, se puede decidir que JBuilder encuentre los archivos .jar de Struts en la misma ubicación que Tomcat. Esto es lo que se ha hecho en la captura de pantalla que muestra un poco más arriba los archivos .jar de JBuilder. Se han tomado de <strong>&lt;tomcat5&gt;\shared\lib.</strong></p>
+<p>Por lo tanto, si al compilar una clase, JBuilder indica que no encuentra una clase de Struts, compruebe dos cosas:</p>
 <ul>
   <li>la ortografía de la clase
   </li>
-  <li>los archivos .jar utilizados por JBuilder. Deben incluirse todos los archivos .jar de Struts.
+  <li>los archivos .jar utilizados por JBuilder. Todos los archivos .jar de Struts deben estar incluidos.
   </li>
 </ul>
 
 <h2 id="24-las-vistas-de-la-aplicacion-strutspersonne">2.4. <span style="color: #4f81bd">Las vistas de la aplicación strutspersonne</span></h2>
 <p>Las tres vistas de la aplicación son las siguientes:</p>
 <ul>
-  <li><b>form.person.jsp</b>: muestra el formulario para introducir el nombre y la edad de una persona
+  <li><b>formulaire.personne.jsp</b>: muestra el formulario para introducir el nombre y la edad de una persona
   </li>
   <li><b>reponse.personne.jsp</b>: muestra los valores introducidos si son válidos
   </li>
-  <li><b>errors.person.jsp</b>: muestra los errores
+  <li><b>erreurs.personne.jsp</b>: muestra los errores, si los hay
   </li>
 </ul>
 
@@ -890,9 +892,9 @@
 </code></pre></div>
 <p>Hay dos novedades en este código:</p>
 <ol>
-  <li>la presencia de etiquetas<b> &lt;html:XX/&gt;</b>, que no son etiquetas HTML. Se pueden crear bibliotecas de etiquetas JSP que se convierten en código Java cuando la página JSP se transforma en un servlet.
+  <li>la presencia de etiquetas <b>&lt;html:XX/&gt; </b>que no son etiquetas HTML. De hecho, se pueden crear bibliotecas de etiquetas JSP que, al transformar la página JSP en un servlet, se convierten en código Java.
   </li>
-  <li>La página JSP debe declarar las bibliotecas de etiquetas que utiliza. Aquí lo hace con la línea 
+  <li>La página JSP debe declarar las bibliotecas de etiquetas que utiliza. Lo hace aquí con la línea 
   </li>
 </ol>
 
@@ -900,26 +902,26 @@
 </code></pre></div>
 <p>Esta línea proporciona dos datos:</p>
 <ul>
-  <li><b>uri</b>: la ubicación del archivo que rige las reglas de uso de la biblioteca. El archivo<b> struts-html.tld </b>se incluye en la distribución de Struts. En el ejemplo anterior, se encuentra en la carpeta WEB-INF.
+  <li><b>uri</b>: la ubicación del archivo que rige las reglas de uso de la biblioteca. El archivo <b>struts-html.tld </b>se incluye en la distribución de Struts. En el ejemplo anterior, se colocará en la carpeta WEB-INF.
   </li>
-  <li><b>prefijo</b>: el identificador utilizado en el código para anteponer a las etiquetas de la biblioteca. Esto evita conflictos de nombres que podrían surgir al utilizar varias bibliotecas de etiquetas simultáneamente. Es posible encontrar dos etiquetas con el mismo nombre en dos bibliotecas diferentes. Al asignar a cada biblioteca un prefijo diferente, se elimina cualquier ambigüedad.
+  <li><b>prefix</b>: el identificador utilizado en el código para prefijar las etiquetas de la biblioteca. Esto permite evitar los conflictos de nombres que podrían surgir al utilizar simultáneamente varias bibliotecas de etiquetas. Podrían encontrarse dos etiquetas con el mismo nombre en dos bibliotecas diferentes. Al asignar un prefijo diferente a cada biblioteca, se elimina cualquier ambigüedad.
   </li>
 </ul>
 
 <ul>
-  <li>La etiqueta &lt;<b>html:errors</b>&gt; muestra la lista de errores que le envía el controlador de Struts.
+  <li>La etiqueta &lt;<b>html:errors</b>&gt; muestra la lista de errores que le transmite el controlador Struts.
   </li>
-  <li>La etiqueta &lt;<b>html:link</b>&gt; genera un enlace que apunta a <b>/C/page, </b>donde
+  <li>La etiqueta &lt;<b>html:link</b>&gt; genera un enlace que apunta a <b>/C/page </b>donde
     <ul>
-      <li><b>C </b>es el contexto de la aplicación
+      <li><b>Este </b>es el contexto de la aplicación
       </li>
-      <li><b>page </b>es la URL especificada en el atributo page de la etiqueta
+      <li><b>página </b>es URL, tal y como se indica en el atributo «page» de la etiqueta
       </li>
     </ul>
   </li>
 </ul>
 
-<p>La</p>
+<p>La etiqueta</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>    <span class="p">&lt;</span><span class="nt">html:link</span> <span class="na">page</span><span class="o">=</span><span class="s">&quot;/formulaire.do&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>            Retour au formulaire
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>        <span class="p">&lt;/</span><span class="nt">html:link</span><span class="p">&gt;</span>
@@ -928,21 +930,21 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/C/formulaire.do&quot;</span><span class="p">&gt;</span>Retour au formulaire<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>donde <strong>C</strong> es el contexto de la aplicación</p>
-<h3 id="242-comprobacion-de-la-vista-errorspersonjsp">2.4.2. <span style="color: #4f81bd">Comprobación de la vista errors.person.jsp</span></h3>
+<h3 id="242-prueba-de-la-vista-erreurspersonnejsp">2.4.2. <span style="color: #4f81bd"><strong>Prueba de la vista erreurs.personne.jsp</strong></span></h3>
 <ul>
-  <li>El archivo<b> errors.person.jsp </b>se encuentra en la carpeta <b>views </b>de la aplicación <b>strutspersonne</b>:
+  <li>el archivo <b>erreurs.personne.jsp </b>se coloca en la carpeta <b>vistas </b>de la aplicación <b>strutspersonne</b>:
   </li>
 </ul>
 
 <p><img src="images/1000000000000153000000457E445417.png" width="339" height="69" style="width:8.968cm;height:1.826cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000153000000457E445417.png" /></p>
 <ul>
-  <li>El archivo<b> struts-html.tld </b>se toma de la distribución de Struts (<b>&lt;struts&gt;/lib</b>) y se coloca en <b>WEB-INF</b>:
+  <li>el archivo <b>struts-html.tld </b>se toma de la distribución de Struts (<b>&lt;struts&gt;/lib</b>) y se coloca en <b>WEB-INF</b>:
   </li>
 </ul>
 
 <p><img src="images/100000000000013A0000005CC82C53BC.png" width="314" height="92" style="width:8.306cm;height:2.434cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000013A0000005CC82C53BC.png" /></p>
 <ul>
-  <li>El archivo<b> struts-config.xml </b>se modifica de la siguiente manera:
+  <li>el archivo <b>struts-config.xml </b>se modifica de la siguiente manera:
   </li>
 </ul>
 
@@ -967,14 +969,14 @@
 <a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 <a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Creamos una nueva URL <strong>/errors</strong> en el archivo de configuración para que la gestione el controlador de Struts. La URL <strong>/errors.do</strong> se redirigirá a la vista <strong>/views/errors.person.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
+<p>Creamos en el archivo de configuración una nueva URL <strong>/errores</strong> destinada a ser procesada por el controlador Struts. La ruta URL <strong>/erreurs.do</strong> se redirigirá a la vista <strong>/vistas/erreurs.personne.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
 <ul>
-  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo<b> struts-config</b>.<b>xml </b>y, a continuación, solicitamos la URL<b> http://localhost:8080/strutspersonne/erreurs.do</b>:
+  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo <b>struts-config.xml </b>y, a continuación, solicitamos el url <b>http://localhost:8080/strutspersonne/erreurs.do </b>:
   </li>
 </ul>
 
 <p><img src="images/1000000000000208000000A366AB9994.png" width="520" height="163" style="width:13.757cm;height:4.313cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000208000000A366AB9994.png" /></p>
-<p>La etiqueta <strong>&lt;html:errors/&gt;</strong> no ha generado nada. Esto es normal; <strong>ForwardAction</strong> no ha generado la lista de errores que esperaba la etiqueta. No obstante, la respuesta anterior muestra que nuestra vista JSP es, al menos, sintácticamente correcta; de lo contrario, habríamos recibido una página de error. Comprobemos el código HTML recibido por el navegador (Ver/Fuente):</p>
+<p>La etiqueta <strong>&lt;html:errors/&gt;</strong> no ha producido nada. Es normal, ya que la acción <strong>ForwardAction</strong> no ha generado la lista de errores esperada por la etiqueta. No obstante, la respuesta anterior muestra que nuestra vista JSP es, al menos, sintácticamente correcta; de lo contrario, habríamos obtenido una página de errores. Comprobemos el código HTML recibido por el navegador (Ver/Fuente):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>      <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Personne - erreurs<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
@@ -985,13 +987,13 @@
 <a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Fíjate en el enlace generado por la etiqueta &lt;<strong>html:link</strong>&gt;. El contexto <strong>/strutspersonne</strong> se ha incluido automáticamente en el enlace. Esto permite que la aplicación se traslade de un contexto a otro (por ejemplo, al cambiar de máquina) sin tener que modificar los enlaces generados por &lt;<strong>html:link</strong>&gt;.</p>
+<p>Cabe destacar el enlace generado por la etiqueta &lt;<strong>html:link</strong>&gt;. El contexto <strong>/strutspersonne</strong> se ha incluido automáticamente en el enlace. Esto permite trasladar la aplicación de un contexto a otro (por ejemplo, al cambiar de máquina) sin tener que modificar los enlaces generados por &lt;<strong>html:link</strong>&gt;.</p>
 <h3 id="243-la-vista-reponsepersonnejsp">2.4.3. <span style="color: #4f81bd">La vista reponse.personne.jsp</span></h3>
 <p>Esta vista, que confirma los valores introducidos en el formulario, es la siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="err">&lt;</span>%
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    // on récupère les données nom, age
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>     // se recuperan los datos nombre, edad
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>  //String nom=(String)request.getAttribute(&quot;nom&quot;);
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>  String nom=&quot;jean&quot;;
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
@@ -1023,16 +1025,16 @@
 <a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>La página muestra dos datos, [name] y [age], que le serán pasados por el controlador en el objeto <strong>de solicitud</strong> predefinido. En este caso, estamos realizando una prueba en la que el controlador no tendrá la oportunidad de establecer los valores de [name] y [age]. Por lo tanto, inicializamos estos dos datos con valores arbitrarios. Además, también en este caso el enlace de vuelta al formulario se genera mediante una etiqueta &lt;<strong>html:link</strong>&gt;.</p>
-<h3 id="244-comprobacion-de-la-vista-reponsepersonnejsp">2.4.4. <span style="color: #4f81bd">Comprobación de la vista reponse.personne.jsp</span></h3>
+<p>La página muestra dos datos, [nom] y [age], que le serán pasados por el controlador en el objeto predefinido <strong>request</strong>. Aquí realizamos una prueba en la que el controlador no tendrá la oportunidad de establecer los valores de [nom] y [age]. Por lo tanto, inicializamos estos dos datos con valores arbitrarios. Por otra parte, aquí también el enlace de retorno al formulario se genera mediante una etiqueta &lt;<strong>html:link</strong>&gt;.</p>
+<h3 id="244-prueba-de-la-vista-reponsepersonnejsp">2.4.4. <span style="color: #4f81bd">Prueba de la vista reponse.personne.jsp</span></h3>
 <ul>
-  <li>El archivo<b> reponse.personne.jsp </b>se encuentra en la carpeta <b>views </b>de la aplicación <b>strutspersonne</b>:
+  <li>El archivo <b>reponse.personne.jsp </b>se coloca en la carpeta <b>vistas </b>de la aplicación <b>strutspersonne</b>:
   </li>
 </ul>
 
 <p><img src="images/100000000000015F0000004EBBDF68D5.png" width="351" height="78" style="width:9.285cm;height:2.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015F0000004EBBDF68D5.png" /></p>
 <ul>
-  <li>El archivo<b> struts-config.xml </b>se modifica de la siguiente manera:
+  <li>El archivo <b>struts-config.xml </b>se modifica de la siguiente manera:
   </li>
 </ul>
 
@@ -1062,14 +1064,14 @@
 <a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 <a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Creamos una nueva URL <strong>/reponse</strong> en el archivo de configuración para que la gestione el controlador Struts. La URL <strong>/reponse.do</strong> se redirigirá a la vista <strong>/vues/reponse.personne.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
+<p>Creamos en el archivo de configuración una nueva <strong>respuesta</strong> URL destinada a ser procesada por el controlador Struts. La respuesta URL <strong>/reponse.do</strong> se redirigirá a la vista <strong>/vues/reponse.personne.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
 <ul>
-  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo<b> struts-config</b>.<b>xml </b>y, a continuación, solicitamos la URL<b> http://localhost:8080/strutspersonne/erreurs.do</b>:
+  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo <b>struts-config.xml </b>y, a continuación, solicitamos el url <b>http://localhost:8080/strutspersonne/erreurs.do </b>:
   </li>
 </ul>
 
-<p><img src="images/100000000000020A000001025729052F.png" width="522" height="258" style="width:13.809cm;height:6.824cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000020A000001025729052F.png" /></p>
-<p>Obtenemos exactamente lo que esperábamos.</p>
+<p><img src="images/100000000000020A000001025729052F.png" width="522" height="258" style="width:13.809cm;height:6.826cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000020A000001025729052F.png" /></p>
+<p>Obtenemos efectivamente lo que esperábamos.</p>
 <h3 id="245-la-vista-formulairepersonnejsp">2.4.5. <span style="color: #4f81bd">La vista formulaire.personne.jsp</span></h3>
 <p>Esta vista muestra el formulario para introducir el nombre y la edad del usuario. Su código JSP es el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
@@ -1116,52 +1118,52 @@
 <a id="__codelineno-16-42" name="__codelineno-16-42" href="#__codelineno-16-42"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-16-43" name="__codelineno-16-43" href="#__codelineno-16-43"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Vemos la biblioteca de etiquetas <strong>struts-html.tld</strong> utilizada en la vista <strong>de errores</strong>. Aparecen nuevas etiquetas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<p>Encontramos la biblioteca de etiquetas <strong>struts-html.tld</strong> utilizada en la vista <strong>de errores</strong>. Aparecen nuevas etiquetas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>html:form
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">se utiliza tanto para generar la etiqueta HTML &lt;<b>form</b>&gt; como para proporcionar información al controlador que procesará este formulario:</div><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">sirve tanto para generar la etiqueta HTML &lt;<b>form</b>&gt; como para proporcionar información al controlador que tendrá que procesar este formulario:</div><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>action
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">URL a la que se enviarán los valores del formulario</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>nombre
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">url, donde se enviarán los valores del formulario</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>name
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">nombre del formulario HTML. Este es también el nombre del bean que almacenará los valores del formulario</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>tipo
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre del formulario HTML. Este es también el nombre del bean que almacenará los valores del mismo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>type
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Nombre de la clase que debe instanciarse para obtener el bean de almacenamiento del formulario</div></td></tr></table><div style="margin:0 0 0.5em 0">Tenga en cuenta que no se especifica el método utilizado para enviar los parámetros del formulario (GET/POST) al controlador. Esto se puede hacer utilizando el atributo <b>method</b>. Si falta este atributo, se utiliza el método <b>POST </b>por defecto.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre de la clase que deberá instanciarse para obtener el bean de almacenamiento del formulario</div></td></tr></table><div style="margin:0 0 0.5em 0">Cabe señalar que no se especifica el método de envío de los parámetros del formulario (GET/POST) al controlador. Se podría hacer con el atributo <b>method</b>. A falta de este, se utiliza por defecto el método <b>POST</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>html:text
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Se utiliza para generar la etiqueta<b> &lt;input type=&quot;text&quot; value=&quot;...&quot;&gt;</b>:</div><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>propiedad
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">sirve para generar la etiqueta <b>&lt;input type=&quot;text&quot; value=&quot;...&quot;&gt;</b>:</div><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>property
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">nombre del campo en el bean del formulario que se asociará al campo de entrada. Cuando el formulario se envía al servidor (cliente -&gt; servidor), el campo del bean tomará el valor del campo de entrada. Cuando se muestra el formulario (servidor -&gt; cliente), el valor contenido en el campo del bean se muestra en el campo de entrada.</div></td></tr></table></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre del campo del bean del formulario que se asociará al campo de entrada. Al enviar el formulario al servidor (cliente -&gt; servidor), el campo del bean tomará el valor del campo de entrada. Al mostrar el formulario (servidor -&gt; cliente), el valor contenido en el campo del bean se muestra en el campo de entrada.</div></td></tr></table></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>html:submit
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">se utiliza para generar la etiqueta HTML &lt;<b>input type=&quot;submit&quot;</b>...&gt;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">sirve para generar la etiqueta HTML &lt;<b>input type=&quot;submit&quot;</b>...&gt;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>html:reset
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">se utiliza para generar la etiqueta HTML &lt;<b>input type=&quot;reset&quot;</b>...&gt;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">sirve para generar la etiqueta HTML &lt;<b>input type=&quot;reset&quot;</b>...&gt;</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>html:button
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">se utiliza para generar la etiqueta HTML &lt;<b>input type=&quot;button&quot;</b>...&gt;</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">sirve para generar la etiqueta HTML &lt;<b>input type=&quot;button&quot;</b>...&gt;</div></td></tr></table>
 
 <h3 id="246-el-bean-asociado-al-formulario-formulairepersonnejsp">2.4.6. <span style="color: #4f81bd">El bean asociado al formulario formulaire.personne.jsp</span></h3>
 <ul>
-  <li>Con Struts, cada formulario debe estar asociado a un bean responsable de almacenar los valores del formulario y mantenerlos en la sesión actual. Un bean es una clase Java que debe cumplir una sintaxis específica. El bean asociado a un formulario debe extender la clase <b>ActionForm </b>definida en la biblioteca Struts:
+  <li>Con Struts, todo formulario debe estar asociado a un bean encargado de memorizar los valores del formulario y conservarlos en la sesión actual. Un bean es una clase Java que debe respetar una sintaxis particular. El bean asociado a un formulario debe derivar de la clase <b>ActionForm </b>definida en las bibliotecas de Struts:
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FormulaireBean</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="p">{</span>
 </code></pre></div>
 <ul>
-  <li>Los nombres de los atributos del bean deben corresponder a los campos del formulario (atributos de<b> propiedad </b>de las etiquetas<b> &lt;html:text&gt; </b>del formulario). Basándose en el código del formulario anterior, el bean debe tener, por lo tanto, dos campos llamados <b>name </b>y <b>age</b>.
+  <li>los nombres de los atributos del bean deben corresponder a los campos del formulario (atributos <b>property </b>de las etiquetas <b>html:text </b>del formulario). Según el código del formulario anterior, el bean debe tener, por tanto, dos campos llamados <b>nombre </b>y <b>edad</b>.
   </li>
   <li>Para cada campo XX del formulario, el bean debe definir dos métodos:
     <ul>
-      <li>public void <b>setXX</b>(Type value): para asignar un valor al atributo XX
+      <li>public void <b>setXX</b>(Type valor): para asignar un valor al atributo XX
       </li>
-      <li>public <b>getXX</b>(Value type): para recuperar el valor del campo XX
+      <li>Type <b>getXX</b>(): para obtener el valor del campo XX
       </li>
     </ul>
   </li>
@@ -1173,7 +1175,7 @@
 <a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.struts.action.ActionForm</span><span class="p">;</span>
 <a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
 <a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FormulaireBean</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">   </span><span class="c1">// name</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">  </span><span class="c1">// nom</span>
 <a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getNom</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">nom</span><span class="p">;</span>
@@ -1182,7 +1184,7 @@
 <a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">nom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nom</span><span class="p">;</span>
 <a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a>
-<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">   </span><span class="c1">// age</span>
+<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">  </span><span class="c1">// age</span>
 <a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getAge</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
@@ -1192,12 +1194,12 @@
 <a id="__codelineno-27-22" name="__codelineno-27-22" href="#__codelineno-27-22"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-27-23" name="__codelineno-27-23" href="#__codelineno-27-23"></a><span class="p">}</span>
 </code></pre></div>
-<p>Compilaremos esta clase con JBuilder.</p>
+<p>Compilaremos estas clases con JBuilder.</p>
 <h3 id="247-prueba-de-la-vista-formulairepersonnejsp">2.4.7. <span style="color: #4f81bd">Prueba de la vista formulaire.personne.jsp</span></h3>
-<p>El archivo <strong>formulaire.personne.jsp</strong> se encuentra en la carpeta <strong>views</strong> de la aplicación <strong>strutspersonne</strong>:</p>
+<p>El archivo <strong>formulaire.personne.jsp</strong> se coloca en la carpeta <strong>«vues»</strong> de la aplicación <strong>StrutsPersonne</strong>:</p>
 <p><img src="images/100000000000015E0000005D985EE8CF.png" width="350" height="93" style="width:9.259cm;height:2.461cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015E0000005D985EE8CF.png" /></p>
 <ul>
-  <li>El archivo<b> struts-config.xml </b>se modifica de la siguiente manera:
+  <li>El archivo <b>struts-config.xml </b>se modifica de la siguiente manera:
   </li>
 </ul>
 
@@ -1232,7 +1234,7 @@
 <a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 <a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>En el archivo de configuración, creamos una nueva URL <strong>/form</strong> que será gestionada por el controlador Struts. La URL <strong>/form.do</strong> redirigirá a la vista <strong>/views/form.person.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
+<p>Creamos en el archivo de configuración un nuevo <strong>formulario</strong> URL destinado a ser procesado por el controlador Struts. El URL <strong>/formulaire.do</strong> se redirigirá a la vista <strong>/vues/formulaire.personne.jsp</strong>. El archivo <strong>struts-config.xml</strong> se coloca en la carpeta WEB-INF.</p>
 <ul>
   <li>Colocamos la clase <b>FormulaireBean </b>en <b>WEB-INF/classes</b>:
   </li>
@@ -1240,12 +1242,12 @@
 
 <p><img src="images/10000000000001FF00000066D8ACF269.png" width="511" height="102" style="width:13.518cm;height:2.699cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001FF00000066D8ACF269.png" /></p>
 <ul>
-  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo<b> struts-config</b>.<b>xml </b>y, a continuación, solicitamos la URL<b> http://localhost:8080/strutspersonne/formulaire.do</b>:
+  <li>Reiniciamos Tomcat para que se tenga en cuenta el nuevo archivo <b>struts-config.xml</b>, y luego solicitamos el url <b>http://localhost:8080/strutspersonne/formulaire.do</b>:
   </li>
 </ul>
 
-<p><img src="images/1000000000000191000000FB1E91DDC5.png" width="401" height="251" style="width:10.608cm;height:6.639cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000191000000FB1E91DDC5.png" /></p>
-<p>El formulario se muestra correctamente. Quizás nos interese ver cómo se han «traducido» las etiquetas <strong>&lt;html:XX&gt;</strong> repartidas por todo el código JSP del formulario:</p>
+<p><img src="images/1000000000000191000000FB1E91DDC5.png" width="401" height="251" style="width:10.608cm;height:6.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000191000000FB1E91DDC5.png" /></p>
+<p>Efectivamente, obtenemos el formulario. Quizás nos interese ver cómo se han «traducido» las etiquetas <strong>&lt;html:XX&gt;</strong> que salpicaban el código JSP del formulario:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">http-equiv</span><span class="o">=</span><span class="s">&quot;pragma&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;no-cache&quot;</span><span class="p">&gt;</span> 
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
@@ -1291,9 +1293,9 @@
 <a id="__codelineno-29-43" name="__codelineno-29-43" href="#__codelineno-29-43"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-29-44" name="__codelineno-29-44" href="#__codelineno-29-44"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>En el formulario resultante, los botones [Reset] y [Clear] funcionan. <strong>El</strong> botón [Submit] redirige a la URL <strong>/strutspersonne/main.do</strong>. Según el archivo <strong>web.xml</strong> de la aplicación, el controlador Struts se encargará de esto. Según el archivo <strong>struts-config.html</strong>, el controlador debe redirigir la solicitud a la vista <strong>/vues/main.html</strong>. Probémoslo:</p>
+<p>En el formulario obtenido, los botones |Restaurar] y [Effacer] funcionan. El botón [Envoyer] de tipo <strong>submit</strong> redirige a URL <strong>/strutspersonne/main.do</strong>. Según el archivo <strong>web.xml</strong> de la aplicación, el controlador Struts se encargará de ello. Según el archivo <strong>struts-config.html</strong>, el controlador debe redirigir la solicitud a la vista <strong>/vues/main.html</strong>. Probemos:</p>
 <p><img src="images/10000000000002060000009339E6DD43.png" width="518" height="147" style="width:13.704cm;height:3.889cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002060000009339E6DD43.png" /></p>
-<p>Todo funciona como se esperaba. Todavía tenemos que procesar los valores del formulario, es decir, escribir la clase <strong>Action</strong> que recibirá los datos del formulario en un objeto <strong>FormBean</strong>.</p>
+<p>Todo funciona como se esperaba. Ahora nos queda procesar realmente los valores del formulario, c.a.d. Escribir la clase de tipo <strong>Action</strong> que recibirá los datos del formulario en un objeto <strong>FormulaireBean</strong>.</p>
 
 
 

@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="stylesheets/focus.css">
     
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -303,14 +305,14 @@
   
   
     <li class="md-nav__item">
-      <a href="informacion-general.html" class="md-nav__link">
+      <a href="generalidades.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -482,10 +484,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#52-escribir-restricciones-de-integridad-para-formularios-dinamicos" class="md-nav__link">
+  <a href="#52-escritura-de-las-restricciones-de-integridad-de-los-formularios-dinamicos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2. Escribir restricciones de integridad para formularios dinámicos
+        5.2. Escritura de las restricciones de integridad de los formularios dinámicos
       
     </span>
   </a>
@@ -644,14 +646,14 @@
   
   
     <li class="md-nav__item">
-      <a href="creacion-de-un-complemento.html" class="md-nav__link">
+      <a href="creacion-de-un-plugin.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Creación de un complemento
+    8. Creación de un plugin
   
 
     
@@ -671,14 +673,14 @@
   
   
     <li class="md-nav__item">
-      <a href="trabajar-con-una-fuente-de-datos.html" class="md-nav__link">
+      <a href="aprovechamiento-de-una-fuente-de-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -736,16 +738,16 @@
 
 
 <h1 id="5-formularios-dinamicos-con-restricciones-de-integridad">5. <span style="color: #365f91">Formularios dinámicos con restricciones de integridad</span></h1>
-<p>Ahora desarrollaremos una nueva aplicación llamada <strong>strutspersonne2</strong> utilizando </p>
+<p>Ahora vamos a desarrollar una nueva aplicación llamada <strong>strutspersonne2</strong> que utiliza </p>
 <ul>
   <li>un formulario dinámico como en <b>strutspersonne1</b>
   </li>
-  <li>un archivo que declare las restricciones de integridad que deben comprobar los campos de este formulario dinámico
+  <li>un archivo de declaración de restricciones de integridad que deben verificar los campos de este formulario dinámico
   </li>
 </ul>
 
 <h2 id="51-declaracion-de-restricciones-de-integridad">5.1. <span style="color: #4f81bd">Declaración de restricciones de integridad</span></h2>
-<p>La clase utilizada para almacenar los valores de nombre y edad en la aplicación <strong>strutspersonne1</strong> se declaró de la siguiente manera:</p>
+<p>La clase utilizada para almacenar los valores «nombre» y «edad» de la aplicación <strong>strutspersonne1</strong> se declaraba de la siguiente manera:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;istia.st.struts.personne.PersonneDynaForm&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
@@ -753,15 +755,15 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Tuvimos que escribir la clase <strong>PersonneDynaForm</strong> para proporcionar un método validate capaz de verificar que los valores de nombre y edad en el formulario dinámico fueran válidos. Había dos tipos de comprobaciones que realizar:</p>
+<p>Tuvimos que crear la clase <strong>PersonneDynaForm</strong> para disponer de un método validate capaz de verificar que los valores «nombre» y «edad» del formulario dinámico fueran válidos. Las verificaciones a realizar eran de dos tipos:</p>
 <ul>
-  <li>ninguno de los campos debía estar vacío
+  <li>los dos campos debían estar rellenos
   </li>
-  <li>el campo de edad debía coincidir con la máscara (expresión regular) <b>\s*\d+\s*</b>
+  <li>el campo «edad» debía verificar la máscara (expresión regular) <b>\s*\d+\s*</b>
   </li>
 </ul>
 
-<p>Estas dos validaciones se encuentran entre las que puede realizar el entorno <strong>StrutsValidator</strong>. Este entorno se incluye con Struts e incorpora varias clases que se encuentran en los archivos <strong>commons-validator.jar</strong> y <strong>jakarta-oro.jar</strong>. Si ha seguido el procedimiento, explicado al principio de este documento, para instalar las bibliotecas de Struts en Tomcat, estas bibliotecas ya estarán disponibles en Tomcat. Asegúrese de que también estén disponibles en JBuilder. Esto también se explicó al principio de este documento.</p>
+<p>Estas dos comprobaciones forman parte de las que puede realizar el entorno <strong>StrutsValidator</strong>. Este entorno viene con Struts e incluye una serie de clases que se encuentran en <strong>commons-validator.jar</strong> y <strong>jakarta-oro.jar</strong>. Si ha seguido el procedimiento, explicado al principio del documento, para instalar las bibliotecas de Struts en Tomcat, estas bibliotecas ya están disponibles en Tomcat. Asegúrese de que también lo estén en JBuilder. Esto también se ha explicado al principio del documento.</p>
 <p>La nueva declaración del formulario en <strong>struts-config.xml</strong> queda así:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    <span class="p">&lt;</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.validator.DynaValidatorForm&quot;</span><span class="p">&gt;</span>
@@ -770,7 +772,7 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="p">&lt;/</span><span class="nt">form-beans</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Por lo tanto, hay muy poca diferencia. La clase asociada al formulario dinámico es ahora una clase StrutsValidator predefinida: <strong>org.apache.struts.validator.DynaValidatorForm</strong>. El desarrollador ya no necesita escribir una clase. En su lugar, especifica las restricciones de integridad que el formulario debe comprobar en un archivo XML independiente. El controlador Struts debe conocer el nombre de este archivo. Para ello, aparece una nueva sección de configuración en el archivo <strong>struts-config.xml</strong>:</p>
+<p>Por lo tanto, hay muy poca diferencia. La clase asociada al formulario dinámico es ahora una clase predefinida de StrutsValidator: <strong>org.apache.struts.validator.DynaValidatorForm</strong>. El desarrollador ya no tiene que escribir ninguna clase. Especifica las restricciones de integridad que debe verificar el formulario en un archivo XML independiente. El controlador Struts debe conocer el nombre de este archivo. Para ello, aparece una nueva sección de configuración en el archivo <strong>struts-config.xml</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="nt">&lt;plug-in</span><span class="w"> </span><span class="na">className=</span><span class="s">&quot;org.apache.struts.validator.ValidatorPlugIn&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="nt">&lt;set-property</span><span class="w"> </span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="na">property=</span><span class="s">&quot;pathnames&quot;</span><span class="w"> </span>
@@ -778,7 +780,7 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">/&gt;</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">&lt;/plug-in&gt;</span>
 </code></pre></div>
-<p>La sección <strong>&lt;plug-in&gt;</strong> se utiliza para cargar una clase externa a Struts. Su atributo principal es <strong>classname,</strong> que especifica el nombre de la clase que se va a instanciar. Es posible que sea necesario inicializar el objeto instanciado. Esto se hace utilizando la etiqueta <strong>set-property</strong>, que tiene dos atributos:</p>
+<p>La sección <strong>&lt;plug-in&gt;</strong> sirve para cargar una clase externa a Struts. Su atributo principal es <strong>classname,</strong> que indica el nombre de la clase que se va a instanciar. Es posible que el objeto instanciado necesite inicializarse. Esto se hace mediante las etiquetas <strong>set-property,</strong> que tienen dos atributos:</p>
 <ul>
   <li><b>property</b>: el nombre de la propiedad que se va a inicializar
   </li>
@@ -788,13 +790,13 @@
 
 <p>En este caso, la clase <strong>DynaValidatorForm</strong> necesita conocer dos datos:</p>
 <ul>
-  <li>el archivo XML que define las restricciones de integridad estándar que la clase puede validar.
+  <li>el archivo XML, que define las restricciones de integridad estándar que la clase sabe verificar.
   </li>
-  <li>el archivo XML que define las restricciones de integridad para los distintos formularios dinámicos de la aplicación
+  <li>el archivo XML que define las restricciones de integridad de los diferentes formularios dinámicos de la aplicación
   </li>
 </ul>
 
-<p>Esta información se proporciona aquí mediante la propiedad <strong>pathnames</strong>. El valor de esta propiedad es una lista de archivos XML que el validador cargará:</p>
+<p>Esta información la proporciona aquí la propiedad <strong>pathnames</strong>. El valor de esta propiedad es una lista de archivos XML que el validador cargará:</p>
 <ul>
   <li><b>validator-rules.xml </b>es el archivo que define las restricciones de integridad estándar. Se incluye con Struts. Se encuentra en <b>&lt;struts&gt;\lib </b>junto con su archivo de definición DTD:
   </li>
@@ -802,14 +804,14 @@
 
 <p><img src="images/100000000000014B00000021AEFAEF63.png" width="331" height="33" style="width:8.756cm;height:0.873cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014B00000021AEFAEF63.png" /></p>
 <ul>
-  <li><b>validation.xml </b>define las restricciones de integridad para los distintos formularios dinámicos de la aplicación. Lo crea el desarrollador. Su nombre es arbitrario.
+  <li><b>validation.xml </b>define las restricciones de integridad de los distintos formularios dinámicos de la aplicación. Lo crea el desarrollador. Su nombre es libre.
   </li>
 </ul>
 
-<p>Estos dos archivos se pueden colocar en cualquier lugar dentro de WEB-INF. En nuestro ejemplo, se colocarán directamente en WEB-INF:</p>
-<p><img src="images/100000000000015D000000950E1C4A7E.png" width="349" height="149" style="width:9.232cm;height:3.941cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015D000000950E1C4A7E.png" /></p>
-<h2 id="52-escribir-restricciones-de-integridad-para-formularios-dinamicos">5.2. <span style="color: #4f81bd">Escribir restricciones de integridad para formularios dinámicos</span></h2>
-<p>El archivo <strong>validation.xml</strong> contendrá nuestras restricciones de integridad para los campos «name» y «age» del formulario <strong>frmPersonne,</strong> de tipo <strong>org.apache.struts.validator.DynaValidatorForm</strong>. Su contenido es el siguiente:</p>
+<p>Estos dos archivos pueden colocarse en cualquier lugar bajo WEB-INF. En nuestro ejemplo, se colocarán directamente bajo WEB-INF:</p>
+<p><img src="images/100000000000015D000000950E1C4A7E.png" width="349" height="149" style="width:9.232cm;height:3.942cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015D000000950E1C4A7E.png" /></p>
+<h2 id="52-escritura-de-las-restricciones-de-integridad-de-los-formularios-dinamicos">5.2. <span style="color: #4f81bd">Escritura de las restricciones de integridad de los formularios dinámicos</span></h2>
+<p>El archivo <strong>validation.xml</strong> contendrá nuestras restricciones de integridad para los campos nombre y edad del formulario <strong>frmPersonne</strong> de tipo <strong>org.apache.struts.validator.DynaValidatorForm</strong>. Su contenido es el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">form-validation</span><span class="p">&gt;</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="p">&lt;</span><span class="nt">global</span><span class="p">&gt;</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>      <span class="p">&lt;</span><span class="nt">constant</span><span class="p">&gt;</span>
@@ -833,15 +835,15 @@
 <a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="p">&lt;/</span><span class="nt">formset</span><span class="p">&gt;</span>
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="p">&lt;/</span><span class="nt">form-validation</span><span class="p">&gt;</span>    
 </code></pre></div>
-<p>Se deben seguir las siguientes reglas de escritura:</p>
+<p>Las reglas de escritura que deben respetarse son las siguientes:</p>
 <ul>
-  <li>Todas las reglas se incluyen dentro de una etiqueta &lt;<b>form-validation</b>&gt;
+  <li>todas las reglas se encuentran dentro de una etiqueta &lt;<b>form-validation</b>&gt;
   </li>
-  <li>La etiqueta &lt;<b>global</b>&gt; se utiliza para definir información de ámbito global, es decir, válida para todos los formularios si hay varios. Aquí hemos colocado constantes dentro de &lt;<b>global</b>&gt;. Una constante se define por su nombre (la etiqueta &lt;<b>constant-name</b>&gt;) y su valor (la etiqueta &lt;<b>constant-value</b>&gt;). Definimos la constante <b>`entierpositif` </b>con la expresión regular que debe verificarse para un entero positivo: <b>`_^\s*\d+\s*$` </b>(una secuencia de dígitos posiblemente precedida y/o seguida de espacios).
+  <li>la etiqueta &lt;<b>global</b>&gt; sirve para definir información de alcance global, c.a.d. Válida para todos los formularios si hay varios. Aquí hemos puesto constantes en &lt;<b>global</b>&gt;. Una constante se define por su nombre (etiqueta &lt;<b>constant-name</b>&gt;) y su valor (etiqueta &lt;<b>constant-value</b>&gt;). Definimos la constante <b>«entierpositif» </b>con el valor de la expresión regular que debe cumplir un número entero positivo: <b>^\s*\d+\s*$ </b>(una secuencia de dígitos precedida y/o seguida de espacios).
   </li>
-  <li>La etiqueta &lt;<b>formset</b>&gt; define el conjunto de formularios para los que hay restricciones de integridad que deben verificarse
+  <li>La etiqueta &lt;<b>formset</b>&gt; define el conjunto de formularios para los que hay restricciones de integridad que verificar
   </li>
-  <li>La etiqueta &lt;<b>form name=&quot;unFormulaire&quot;</b>&gt; se utiliza para definir las restricciones de integridad de un formulario específico, aquel cuyo nombre se especifica mediante el atributo name. Este nombre debe existir en la lista de formularios definidos en <b>struts-config.xml</b>. En este caso, el formulario <b>frmPersonne </b>utilizado se define en <b>struts-config.xml </b>mediante la siguiente sección:
+  <li>La etiqueta &lt;<b>form name=&quot;unFormulaire&quot;</b>&gt; sirve para definir las restricciones de integridad de un formulario concreto, aquel cuyo nombre viene dado por el atributo name. Este nombre debe existir en la lista de formularios definidos en <b>struts-config.xml</b>. En este caso, el formulario <b>frmPersonne </b>utilizado se define en <b>struts-config.xml </b>mediante la siguiente sección:
   </li>
 </ul>
 
@@ -852,19 +854,19 @@
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 </code></pre></div>
 <ul>
-  <li>Una etiqueta &lt;form&gt; contiene tantas etiquetas &lt;<b>field</b>&gt; como restricciones de integridad haya que comprobar en el formulario. Una etiqueta &lt;<b>field</b>&gt; tiene los siguientes atributos:
+  <li>Una etiqueta &lt;<b>form</b>&gt; contiene tantas etiquetas &lt;<b>field</b>&gt; como restricciones de integridad que se deben verificar en el formulario. Una etiqueta &lt;<b>field</b>&gt; tiene los siguientes atributos:
     <ul>
       <li><b>property</b>: nombre del campo del formulario para el que se definen las restricciones de integridad
       </li>
-      <li><b>depends</b>: lista de restricciones de integridad que deben verificarse. 
+      <li><b>depends</b>: lista de restricciones de integridad que se deben verificar. 
         <ul>
-          <li>Las restricciones posibles son las siguientes: <b>obligatorio </b>(el campo no debe estar vacío), <b>máscara </b>(el valor del campo debe coincidir con una expresión regular definida por la variable <b>«máscara»</b>), <b>entero</b>: el valor del campo debe ser un entero, <b>byte </b>(byte), <b>long </b>(entero largo), <b>float </b>(número de coma flotante de precisión simple), <b>double </b>(número de coma flotante de precisión doble), <b>short </b>(entero corto), <b>fecha </b>(el valor del campo debe ser una fecha válida), <b>rango </b>(el valor del campo debe estar dentro de un rango determinado), <b>correo electrónico</b>: (el valor del campo debe ser una dirección de correo electrónico válida), ...
+          <li>Las restricciones posibles son las siguientes: <b>required </b>(el campo no debe estar vacío), <b>mask </b>(el valor del campo debe corresponder a una expresión regular definida por la variable <b>mask</b>), <b>integer</b>: el valor del campo debe ser un entero, <b>byte </b>(byte), <b>long </b>(entero long), <b>float </b>(real simple), <b>double </b>(real doble),  <b>short </b>(entero corto), <b>date </b>(el valor del campo debe ser una fecha válida), <b>range </b>(el valor del campo debe estar dentro de un intervalo determinado), <b>email</b>: (el valor del campo debe ser una dirección de correo electrónico válida), ...
           </li>
-          <li>Las restricciones de integridad se comprueban en el orden especificado por el atributo <b>depends</b>. Si una restricción falla, no se comprueban las siguientes.
+          <li>Las restricciones de integridad se comprueban en el orden del atributo <b>depends</b>. Si no se cumple una restricción, no se comprueban las siguientes.
           </li>
-          <li>Cada restricción está vinculada a un mensaje de error definido por una clave. A continuación se muestran algunos ejemplos en el formato restricción (clave): required (errors.required), mask (errors.invalid), integer (errors.integer), byte (errors.byte), long (errors.long), ...
+          <li>Cada restricción está vinculada a un mensaje de error definido por una clave. A continuación se muestran algunas de ellas en el formato restricción (clave): required (errors.required), mask (errors.invalid), integer (errors.integer), byte (errors.byte), long (errors.long), ...
           </li>
-          <li>Los mensajes de error asociados a las claves anteriores se definen en el archivo<b> validator-rules.xml</b>:
+          <li>los mensajes de error asociados a las claves anteriores se definen en el archivo <b>validator-rules.xml</b>:
           </li>
         </ul>
       </li>
@@ -891,7 +893,7 @@
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="x">   errors.email={0} is an invalid e-mail address.</span>
 </code></pre></div>
 <ul>
-  <li>Como podemos ver arriba, los mensajes están en inglés. Además, se incluyen como comentarios en el archivo, lo que especifica que deben colocarse en el archivo de mensajes de la aplicación. Recordemos que esto se define en una sección del archivo struts-config.xml:
+  <li>Como vemos arriba, los mensajes están en inglés. Además, aparecen como comentarios en el archivo, donde se indica que deben colocarse en el archivo de mensajes de la aplicación. Recordemos que este se define en una sección del archivo struts-config.xml:
   </li>
 </ul>
 
@@ -901,18 +903,18 @@
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">/&gt;</span><span class="w">    </span>
 </code></pre></div>
 <p>El atributo <strong>«parameter»</strong> indica que los mensajes de la aplicación se encuentran en el archivo</p>
-<p><strong>WEB-INF/classes/resources/personneressources.properties</strong>.</p>
-<p>Por lo tanto, los mensajes de error deben colocarse en este archivo. Se añaden a los ya existentes:</p>
+<p><strong>WEB-INF/classes/ressources/personneressources.properties</strong>.</p>
+<p>Por lo tanto, los mensajes de error deben colocarse en este archivo. Se añaden a los que ya existen:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">nom</span><span class="o">.</span><span class="n">vide</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Vous</span> <span class="n">devez</span> <span class="n">indiquer</span> <span class="n">un</span> <span class="n">nom</span><span class="o">&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">vide</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Vous</span> <span class="n">devez</span> <span class="n">indiquer</span> <span class="n">un</span> <span class="n">age</span><span class="o">&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">incorrect</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">L</span><span class="s1">&#39;âge est incorrect&lt;/li&gt;</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">errors</span><span class="o">.</span><span class="n">header</span><span class="o">=&lt;</span><span class="n">ul</span><span class="o">&gt;</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">errors</span><span class="o">.</span><span class="n">footer</span><span class="o">=&lt;/</span><span class="n">ul</span><span class="o">&gt;</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>   <span class="c1"># Struts Validator error messages</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="c1"># the key is predefined and must not be changed</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="c1"># the associated error msg is free</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="c1"># the msg can have up to 4 parameters {0} to {3}</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>   <span class="c1"># Mensajes de error de Struts Validator</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="c1"># la clave está predefinida y no debe modificarse</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="c1"># el mensaje de error asociado es libre</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="c1"># el mensaje puede tener hasta 4 parámetros {0} a {3}</span>
 <a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
 <a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>   <span class="n">errors</span><span class="o">.</span><span class="n">required</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Le</span> <span class="n">champ</span> <span class="p">[{</span><span class="mi">0</span><span class="p">}]</span> <span class="n">doit</span> <span class="n">être</span> <span class="n">renseigné</span><span class="o">.&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>   <span class="n">errors</span><span class="o">.</span><span class="n">minlength</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Le</span> <span class="n">champ</span> <span class="p">[{</span><span class="mi">0</span><span class="p">}]</span> <span class="n">foit</span> <span class="n">avoir</span> <span class="n">au</span> <span class="n">moins</span> <span class="p">{</span><span class="mi">1</span><span class="p">}</span> <span class="n">caractère</span><span class="o">.&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
@@ -934,7 +936,7 @@
 <a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>   <span class="n">personne</span><span class="o">.</span><span class="n">nom</span><span class="o">=</span><span class="n">nom</span>
 <a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>     <span class="n">personne</span><span class="o">.</span><span class="n">age</span><span class="o">=</span><span class="n">age</span>
 </code></pre></div>
-<p>Repasemos una por una las restricciones de integridad del archivo <strong>validation.xml</strong> para explicarlas:</p>
+<p>Analicemos una por una las restricciones de integridad del archivo <strong>validation.xml</strong> para explicarlas:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    <span class="p">&lt;</span><span class="nt">formset</span><span class="p">&gt;</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>        <span class="p">&lt;</span><span class="nt">form</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>          <span class="p">&lt;</span><span class="nt">field</span> <span class="na">property</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">depends</span><span class="o">=</span><span class="s">&quot;required&quot;</span><span class="p">&gt;</span>
@@ -944,25 +946,25 @@
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>    <span class="p">&lt;/</span><span class="nt">formset</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Tenga en cuenta que estas restricciones de integridad se aplican a los campos «name» y «age» de un formulario dinámico definido en struts-config.xml:</p>
+<p>Recordemos que estas restricciones de integridad se aplican a los campos «nombre» y «edad» de un formulario dinámico definido en struts-config.xml:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.validator.DynaValidatorForm&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nom&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>            <span class="p">&lt;</span><span class="nt">form-property</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;age&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;java.lang.String&quot;</span> <span class="na">initial</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">/&gt;</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 </code></pre></div>
-<p>Es importante que los nombres del formulario y de sus campos sean idénticos en ambos archivos. La restricción de integridad del campo «name» (<strong>property=&quot;name&quot;</strong>) especifica que el campo no debe estar vacío (<strong>depends=&quot;required&quot;</strong>). Si no es así, se generará un objeto <strong>ActionError</strong> con la clave <strong>errors.required</strong>. El mensaje asociado a esta clave se encuentra en el archivo <strong>person.resources.properties</strong>:</p>
+<p>Es importante que los nombres del formulario y de sus campos sean idénticos en ambos archivos. La restricción de integridad del campo «nombre» (<strong>property=&quot;nombre&quot;</strong>) indica que el campo no debe estar vacío (<strong>depends=&quot;required&quot;</strong>). Si no es así, se generará un objeto <strong>ActionError</strong> con la clave <strong>errors.required</strong>. El mensaje asociado a esta clave se encuentra en el archivo <strong>personne.ressources.properties</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="x">   errors.required=&lt;li&gt;Le champ [{0}] doit être renseigné.&lt;/li&gt;</span>
 </code></pre></div>
-<p>Podemos ver que este mensaje utiliza un parámetro <strong>{0}</strong>. Su valor viene definido por la etiqueta &lt;<strong>arg0</strong>&gt; en la restricción de integridad:</p>
+<p>Se observa que este mensaje utiliza un parámetro <strong>{0}</strong>. El valor de este se establece mediante la etiqueta &lt;<strong>arg0</strong>&gt; de la restricción de integridad:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>             &lt;arg0 key=&quot;personne.nom&quot;/&gt;      
 </code></pre></div>
 <p>Una vez más, <strong>arg0</strong> se designa mediante una clave que también se encuentra en el archivo de mensajes: </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>   personne.nom=nom
 </code></pre></div>
-<p>Si lo juntamos todo, el mensaje de error que se genera si no se rellena el campo <strong>del nombre</strong> es: </p>
+<p>Si unimos todo esto, el mensaje de error generado si el campo <strong>«nombre»</strong> no está rellenado es: </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>&lt;li&gt;Le champ [nom] doit être renseigné.&lt;/li&gt;
 </code></pre></div>
-<p>Analicemos ahora la segunda restricción, la del campo <strong>«edad</strong>»:</p>
+<p>Analicemos ahora la segunda restricción, la del campo <strong>«age</strong>»:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>    <span class="p">&lt;</span><span class="nt">global</span><span class="p">&gt;</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>      <span class="p">&lt;</span><span class="nt">constant</span><span class="p">&gt;</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>        <span class="p">&lt;</span><span class="nt">constant-name</span><span class="p">&gt;</span>entierpositif<span class="p">&lt;/</span><span class="nt">constant-name</span><span class="p">&gt;</span>
@@ -982,23 +984,23 @@
 <a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
 <a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>    <span class="p">&lt;/</span><span class="nt">formset</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Hay dos restricciones para el campo <strong>de edad</strong>: <strong>«required»</strong> y <strong>«mask</strong>». Podemos repetir la explicación anterior para la restricción <strong>«required</strong>». Esto significa que el mensaje de error asociado a esta restricción será:</p>
+<p>Hay dos restricciones para el campo <strong>«age</strong>»: <strong>«required»</strong> y <strong>«mask</strong>». Podemos repetir la explicación anterior para la restricción <strong>«required</strong>». El resultado es que el mensaje de error asociado a esta restricción será:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>&lt;li&gt;Le champ [age] doit être renseigné.&lt;/li&gt;
 </code></pre></div>
-<p>La segunda restricción es <strong>«máscara</strong>». Esto significa que el contenido del campo debe coincidir con un patrón expresado mediante una expresión regular. El valor de esta restricción se define en una etiqueta &lt;<strong>var</strong>&gt; que define una variable llamada <strong>mask</strong> (&lt;<strong>var-name</strong>&gt;) con el valor <strong>${positiveInteger}</strong> (&lt;<strong>var-value</strong>&gt;). <strong>positiveInteger</strong> es una constante definida en la sección &lt;<strong>global</strong>&gt; del archivo con el valor de la expresión regular <strong>^\s*\d+\s*</strong>$.  Por lo tanto, la restricción de integridad es que la edad debe ser una secuencia de uno o más dígitos, opcionalmente precedida o seguida de espacios. Si no se cumple esta restricción, se generará un objeto <strong>ActionError</strong> con la clave <strong>errors.invalid</strong>. En el archivo de mensajes, esta clave está asociada al siguiente mensaje:</p>
+<p>La segunda restricción es <strong>mask</strong>. Esto significa que el contenido del campo debe corresponder a un patrón expresado mediante una expresión regular. El valor de esta última se define en una etiqueta &lt;<strong>var</strong>&gt; que define una variable con el nombre <strong>mask</strong> (&lt;<strong>var-name</strong>&gt;) cuyo valor es <strong>${entierpositif}</strong> (&lt;<strong>var-value</strong>&gt;).<strong>entierpositif</strong> es una constante definida en la sección &lt;<strong>global</strong>&gt; del archivo con el valor de la expresión regular <strong>^\s*\d+\s*</strong>$.  Por lo tanto, la restricción de integridad es que la edad debe ser una secuencia de uno o varios dígitos, eventualmente precedida o seguida de espacios. Si no se cumple esta restricción, se generará un objeto <strong>ActionError</strong> con la clave <strong>errors.invalid</strong>. En el archivo de mensajes, esta clave se asocia al siguiente mensaje:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>   errors.invalid=&lt;li&gt;Le champ [{0}] est incorrect.&lt;/li&gt;
 </code></pre></div>
-<p>La restricción debe definir un valor para el parámetro {0}. Para ello, utiliza la etiqueta &lt;arg0&gt;:</p>
+<p>La restricción debe definir un valor para el parámetro {0}. Lo hace con la etiqueta &lt;arg0&gt;:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>             &lt;arg0 key=&quot;personne.age&quot;/&gt;      
 </code></pre></div>
-<p>En el archivo de mensajes, la clave <strong>person.age</strong> está asociada al siguiente mensaje:</p>
+<p>En el archivo de mensajes, la clave <strong>personne.age</strong> está asociada al siguiente mensaje:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>     personne.age=age
 </code></pre></div>
-<p>Por lo tanto, el mensaje de error que se generará si no se verifica la restricción <strong>de la máscara</strong> es:</p>
+<p>El mensaje de error que se generará si no se cumple la restricción <strong>mask</strong> es, por lo tanto:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>&lt;li&gt;Le champ [age] est incorrect.&lt;/li&gt;
 </code></pre></div>
 <h2 id="53-las-clases-de-la-aplicacion">5.3. <span style="color: #4f81bd">Las clases de la aplicación</span></h2>
-<p>En una aplicación Struts, las clases que hay que escribir son las de los formularios (<strong>ActionForm</strong> o derivadas) y las de las acciones (<strong>Action</strong> o derivadas). En la nueva aplicación <strong>strutspersonne2</strong>, ya no hay una clase para el formulario. El contenido del formulario se define en <strong>struts-config.xml</strong> y las restricciones de integridad asociadas en <strong>WEB-INF/validation.xml</strong>. En la aplicación <strong>strutspersonne1</strong>, la clase <strong>FormulaireAction</strong> para procesar el formulario era la siguiente:</p>
+<p>En una aplicación Struts, las clases que hay que escribir son las de los formularios (<strong>ActionForm</strong> o derivada) y las de las acciones (<strong>Action</strong> o derivada). En la nueva aplicación <strong>strutspersonne2</strong> ya no hay ninguna clase para el formulario. El contenido del formulario se define en <strong>struts-config.xml</strong> y las restricciones de integridad asociadas en <strong>WEB-INF/validation.xml</strong>. En la aplicación <strong>strutspersonne1</strong>, la clase <strong>FormulaireAction</strong>  de procesamiento del formulario era la siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.personne</span><span class="p">;</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 <a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">....</span>
@@ -1008,7 +1010,7 @@
 <a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">ActionForward</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">ActionMapping</span><span class="w"> </span><span class="n">mapping</span><span class="p">,</span><span class="w"> </span><span class="n">ActionForm</span><span class="w"> </span><span class="n">form</span><span class="p">,</span>
 <a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">                               </span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span>
 <a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">    </span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">     </span><span class="c1">// we have a valid form, otherwise we wouldn&#39;t have got here</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">     </span><span class="c1">// tenemos un formulario válido; de lo contrario, no habríamos llegado hasta aquí</span>
 <a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="n">DynaActionForm</span><span class="w"> </span><span class="n">formulaire</span><span class="o">=</span><span class="p">(</span><span class="n">DynaActionForm</span><span class="p">)</span><span class="n">form</span><span class="p">;</span>
 <a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;nom&quot;</span><span class="p">));</span>
 <a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">,</span><span class="n">formulaire</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;age&quot;</span><span class="p">));</span>
@@ -1016,26 +1018,26 @@
 <a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">  </span><span class="p">}</span><span class="c1">//execute</span>
 <a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="p">}</span>
 </code></pre></div>
-<p>La clase <strong>FormAction</strong> esperaba recibir un formulario en forma de objeto <strong>DynaActionForm</strong> (código en caja). Sin embargo, en el archivo struts-config.xml, la clase del formulario se define de la siguiente manera:</p>
+<p>La clase <strong>FormulaireAction</strong> esperaba recibir un formulario en forma de objeto <strong>DynaActionForm</strong> (código entre corchetes). Sin embargo, en el archivo struts-config.xml, la clase del formulario se define de la siguiente manera:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>        <span class="p">&lt;</span><span class="nt">form-bean</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;frmPersonne&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;org.apache.struts.validator.DynaValidatorForm&quot;</span><span class="p">&gt;</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>...
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>        <span class="p">&lt;/</span><span class="nt">form-bean</span><span class="p">&gt;</span>            
 </code></pre></div>
-<p>Por lo tanto, el formulario se colocará en un objeto <strong>DynaValidatorForm</strong>. Resulta que esta clase deriva de la clase <strong>DynaActionForm</strong>. Por lo tanto, el método <strong>execute</strong> de nuestra clase <strong>FormulaireAction</strong> sigue siendo válido. No es necesario reescribirlo.</p>
+<p>Por lo tanto, el formulario se colocará en un objeto de tipo <strong>DynaValidatorForm</strong>. Resulta que esta clase deriva de la clase <strong>DynaActionForm</strong>. El método <strong>execute</strong> de nuestra clase <strong>FormulaireAction</strong> sigue siendo válido. No es necesario reescribirlo.</p>
 <h2 id="54-implementacion-y-prueba-de-la-aplicacion-strutspersonne2">5.4. <span style="color: #4f81bd">Implementación y prueba de la aplicación strutspersonne2</span></h2>
 <h3 id="541-creacion-del-contexto">5.4.1. <span style="color: #4f81bd">Creación del contexto</span></h3>
 <p>Hemos llamado a esta nueva aplicación <strong>strutspersonne2</strong>. Creamos una nueva definición en el archivo <strong>&lt;tomcat&gt;\conf\serveur.xml</strong> de Tomcat 4.x:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="w">                </span><span class="nt">&lt;Context</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/strutspersonne2&quot;</span><span class="w"> </span><span class="na">docBase=</span><span class="s">&quot;e:/data/serge/web/struts/personne2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </code></pre></div>
-<p>Una vez hecho esto, hay que reiniciar Tomcat. Puedes comprobar la validez del contexto solicitando la URL:</p>
+<p>Una vez hecho esto, hay que reiniciar Tomcat. Se puede comprobar la validez del contexto solicitando el URL:</p>
 <p><strong>http://localhost:8080/strutspersonne2/</strong></p>
 <p><img src="images/10000000000001BA000000F35CCC5F66.png" width="442" height="243" style="width:11.693cm;height:6.429cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BA000000F35CCC5F66.png" /></p>
 <h3 id="542-las-vistas">5.4.2. <span style="color: #4f81bd">Las vistas</span></h3>
-<p>Copia la carpeta <strong>views</strong> de la aplicación <strong>strutspersonne1</strong> a la carpeta de la aplicación <strong>strutspersonne2</strong>. Las vistas no han cambiado.</p>
+<p>Copiaremos la carpeta <strong>«vues»</strong> de la aplicación <strong>strutspersonne1</strong> a la carpeta de la aplicación <strong>strutspersonne2</strong>. De hecho, las vistas no han cambiado.</p>
 <p><img src="images/100000000000016D00000077947A0537.png" width="365" height="119" style="width:9.656cm;height:3.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016D00000077947A0537.png" /></p>
 <h3 id="543-la-carpeta-web-inf">5.4.3. <span style="color: #4f81bd">La carpeta WEB-INF</span></h3>
-<p>Copia la carpeta <strong>WEB-INF</strong> de la aplicación <strong>strutspersonne1</strong> a la carpeta de la aplicación <strong>strutspersonne2</strong>. Algunos archivos han cambiado:</p>
-<p><img src="images/1000000000000166000000B80F3A355B.png" width="358" height="184" style="width:9.47cm;height:4.867cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000166000000B80F3A355B.png" /></p>
+<p>Copiaremos la carpeta <strong>WEB-INF</strong> de la aplicación <strong>strutspersonne1</strong> a la carpeta de la aplicación <strong>strutspersonne2</strong>. Algunos archivos cambian:</p>
+<p><img src="images/1000000000000166000000B80F3A355B.png" width="358" height="184" style="width:9.47cm;height:4.868cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000166000000B80F3A355B.png" /></p>
 <p>El archivo de configuración <strong>struts-config.xml</strong> queda así:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot; ?&gt;</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
@@ -1097,8 +1099,8 @@
 <a id="__codelineno-23-58" name="__codelineno-23-58" href="#__codelineno-23-58"></a>
 <a id="__codelineno-23-59" name="__codelineno-23-59" href="#__codelineno-23-59"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Este archivo es idéntico al de la aplicación <strong>strutspersonne1</strong>, salvo por la definición dinámica del formulario y la inclusión del complemento de validación (secciones en recuadro).</p>
-<p>Añada el siguiente archivo <strong>validation.xml</strong> a <strong>WEB-INF</strong>:</p>
+<p>Este archivo es idéntico al de la aplicación <strong>strutspersonne1</strong>, salvo por la definición dinámica del formulario y la inserción del plugin de validación (partes enmarcadas).</p>
+<p>Se añade en <strong>WEB-INF</strong> el siguiente archivo de validación <strong>validation.xml</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="p">&lt;</span><span class="nt">form-validation</span><span class="p">&gt;</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    <span class="p">&lt;</span><span class="nt">global</span><span class="p">&gt;</span>
 <a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>      <span class="p">&lt;</span><span class="nt">constant</span><span class="p">&gt;</span>
@@ -1122,21 +1124,21 @@
 <a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>    <span class="p">&lt;/</span><span class="nt">formset</span><span class="p">&gt;</span>
 <a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a><span class="p">&lt;/</span><span class="nt">form-validation</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Añade los archivos <strong>validator-rules.xml</strong> y <strong>validator-rules_1_1.dtd</strong>, ubicados en <strong>&lt;struts&gt;\lib</strong>, a <strong>WEB-INF</strong>:</p>
-<p><img src="images/1000000000000166000000B80F3A355B.png" width="358" height="184" style="width:9.47cm;height:4.867cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000166000000B80F3A355B.png" /></p>
-<p>En la carpeta <strong>WEB-INF/classes</strong>, ahora solo hay una clase:</p>
+<p>Se añaden a <strong>WEB-INF</strong> los archivos <strong>validator-rules.xml</strong> y <strong>validator-rules_1_1.dtd</strong>, que se encuentran en <strong>&lt;struts&gt;\lib</strong>:</p>
+<p><img src="images/1000000000000166000000B80F3A355B.png" width="358" height="184" style="width:9.47cm;height:4.868cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000166000000B80F3A355B.png" /></p>
+<p>En la carpeta <strong>WEB-INF/classes</strong>, solo queda una clase:</p>
 <p><img src="images/10000000000001F5000000691874FF34.png" width="501" height="105" style="width:13.254cm;height:2.778cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F5000000691874FF34.png" /></p>
-<p>En la carpeta <strong>WEB-INF\classes\resources</strong>, encontrará el siguiente archivo de mensajes, <strong>personneressources.properties</strong>:</p>
+<p>En la carpeta <strong>WEB-INF\classes\ressources</strong>, se encuentra el siguiente archivo de mensajes <strong>personneressources.properties</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">nom</span><span class="o">.</span><span class="n">vide</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Vous</span> <span class="n">devez</span> <span class="n">indiquer</span> <span class="n">un</span> <span class="n">nom</span><span class="o">&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">vide</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Vous</span> <span class="n">devez</span> <span class="n">indiquer</span> <span class="n">un</span> <span class="n">age</span><span class="o">&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="n">personne</span><span class="o">.</span><span class="n">formulaire</span><span class="o">.</span><span class="n">age</span><span class="o">.</span><span class="n">incorrect</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">L</span><span class="s1">&#39;âge est incorrect&lt;/li&gt;</span>
 <a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="n">errors</span><span class="o">.</span><span class="n">header</span><span class="o">=&lt;</span><span class="n">ul</span><span class="o">&gt;</span>
 <a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="n">errors</span><span class="o">.</span><span class="n">footer</span><span class="o">=&lt;/</span><span class="n">ul</span><span class="o">&gt;</span>
 <a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>
-<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>   <span class="c1"># Struts Validator error messages</span>
-<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    <span class="c1"># the key is predefined and must not be changed</span>
-<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>    <span class="c1"># the associated error msg is free</span>
-<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>    <span class="c1"># the msg can have up to 4 parameters {0} to {3}</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>   <span class="c1"># Mensajes de error de Struts Validator</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    <span class="c1"># la clave está predefinida y no debe modificarse</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>    <span class="c1"># el mensaje de error asociado es libre</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>    <span class="c1"># el mensaje puede tener hasta 4 parámetros {0} a {3}</span>
 <a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>
 <a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>   <span class="n">errors</span><span class="o">.</span><span class="n">required</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Le</span> <span class="n">champ</span> <span class="p">[{</span><span class="mi">0</span><span class="p">}]</span> <span class="n">doit</span> <span class="n">être</span> <span class="n">renseigné</span><span class="o">.&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
 <a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>   <span class="n">errors</span><span class="o">.</span><span class="n">minlength</span><span class="o">=&lt;</span><span class="n">li</span><span class="o">&gt;</span><span class="n">Le</span> <span class="n">champ</span> <span class="p">[{</span><span class="mi">0</span><span class="p">}]</span> <span class="n">foit</span> <span class="n">avoir</span> <span class="n">au</span> <span class="n">moins</span> <span class="p">{</span><span class="mi">1</span><span class="p">}</span> <span class="n">caractère</span><span class="o">.&lt;/</span><span class="n">li</span><span class="o">&gt;</span>
@@ -1160,21 +1162,21 @@
 </code></pre></div>
 <p><img src="images/100000000000019F0000004E5467208F.png" width="415" height="78" style="width:10.978cm;height:2.064cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019F0000004E5467208F.png" /></p>
 <h2 id="55-pruebas">5.5. <span style="color: #4f81bd">Pruebas</span></h2>
-<p>Estamos listos para las pruebas. A continuación se muestran algunas capturas de pantalla que invitamos al lector a reproducir.</p>
-<p>Solicitamos la URL <strong>http://localhost:8080/strutspersonne2/formulaire.do</strong>:</p>
-<p><img src="images/100000000000019A000000FB05D04EC0.png" width="410" height="251" style="width:10.846cm;height:6.639cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019A000000FB05D04EC0.png" /></p>
-<p>Hacemos clic en el botón [Enviar] sin rellenar los campos:</p>
+<p>Estamos listos para las pruebas. A continuación se incluyen algunas capturas de pantalla que el lector puede reproducir.</p>
+<p>Se solicita el URL <strong>http://localhost:8080/strutspersonne2/formulaire.do</strong> :</p>
+<p><img src="images/100000000000019A000000FB05D04EC0.png" width="410" height="251" style="width:10.846cm;height:6.641cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019A000000FB05D04EC0.png" /></p>
+<p>Se utiliza el botón [Envoyer] sin rellenar los campos:</p>
 <p><img src="images/10000000000001F9000000D20064CC36.png" width="505" height="210" style="width:13.36cm;height:5.556cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F9000000D20064CC36.png" /></p>
-<p>Lo intentamos de nuevo con un error en el campo de la edad:</p>
-<p><img src="images/100000000000019E00000104B5B71988.png" width="414" height="260" style="width:10.952cm;height:6.877cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019E00000104B5B71988.png" /></p>
-<p>Recibimos la siguiente respuesta:</p>
-<p><img src="images/10000000000001F2000000C51910A476.png" width="498" height="197" style="width:13.174cm;height:5.211cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000C51910A476.png" /></p>
-<p>Inténtalo de nuevo, esta vez introduciendo los valores correctos:</p>
-<p><img src="images/100000000000018F000000FCCFDEBBB0.png" width="399" height="252" style="width:10.555cm;height:6.666cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018F000000FCCFDEBBB0.png" /></p>
-<p>Obtenemos la siguiente respuesta:</p>
-<p><img src="images/10000000000001F1000000EA40EEF3E0.png" width="497" height="234" style="width:13.148cm;height:6.189cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F1000000EA40EEF3E0.png" /></p>
+<p>Volvemos a intentarlo con un error en el campo «edad»:</p>
+<p><img src="images/100000000000019E00000104B5B71988.png" width="414" height="260" style="width:10.952cm;height:6.879cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000019E00000104B5B71988.png" /></p>
+<p>Se obtiene la siguiente respuesta:</p>
+<p><img src="images/10000000000001F2000000C51910A476.png" width="498" height="197" style="width:13.174cm;height:5.212cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F2000000C51910A476.png" /></p>
+<p>Volvemos a intentarlo, esta vez introduciendo los valores correctos:</p>
+<p><img src="images/100000000000018F000000FCCFDEBBB0.png" width="399" height="252" style="width:10.555cm;height:6.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018F000000FCCFDEBBB0.png" /></p>
+<p>Se obtiene la siguiente respuesta:</p>
+<p><img src="images/10000000000001F1000000EA40EEF3E0.png" width="497" height="234" style="width:13.148cm;height:6.191cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F1000000EA40EEF3E0.png" /></p>
 <h2 id="56-conclusion">5.6. <span style="color: #4f81bd">Conclusión</span></h2>
-<p>Hemos demostrado que el uso de formularios dinámicos con restricciones de integridad «estándar» evita la necesidad de crear clases para representarlas. Si las restricciones de integridad se desvían del estándar, entonces nos vemos obligados una vez más a crear clases para verificar estas nuevas restricciones.</p>
+<p>Hemos demostrado que el uso de formularios dinámicos en los que las restricciones de integridad son «estándar» evita la creación de clases para representarlos. Si las restricciones de integridad se salen de lo estándar, nos vemos obligados de nuevo a crear clases para verificar estas nuevas restricciones.</p>
 
 
 

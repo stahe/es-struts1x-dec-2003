@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/anexos.html">
       
       
-        <link rel="prev" href="trabajar-con-una-fuente-de-datos.html">
+        <link rel="prev" href="aprovechamiento-de-una-fuente-de-datos.html">
       
       
       
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -301,14 +303,14 @@
   
   
     <li class="md-nav__item">
-      <a href="informacion-general.html" class="md-nav__link">
+      <a href="generalidades.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -490,14 +492,14 @@
   
   
     <li class="md-nav__item">
-      <a href="creacion-de-un-complemento.html" class="md-nav__link">
+      <a href="creacion-de-un-plugin.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Creación de un complemento
+    8. Creación de un plugin
   
 
     
@@ -517,14 +519,14 @@
   
   
     <li class="md-nav__item">
-      <a href="trabajar-con-una-fuente-de-datos.html" class="md-nav__link">
+      <a href="aprovechamiento-de-una-fuente-de-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -641,15 +643,15 @@
 
 <h1 id="10-anexos">10. <span style="color: #365f91">Anexos</span></h1>
 <h2 id="101-configuracion-de-tomcat-5">10.1. <span style="color: #4f81bd">Configuración de Tomcat 5</span></h2>
-<p>Los ejemplos anteriores utilizaban el servidor web Tomcat 4.x. Si utiliza Tomcat 5.x, la configuración de la aplicación <strong>strutspersonne</strong> será ligeramente diferente:</p>
+<p>Los ejemplos anteriores utilizaban el servidor web Tomcat 4.x. Si se utiliza Tomcat 5.x, la configuración de la aplicación <strong>strutspersonne</strong> será ligeramente diferente:</p>
 <ul>
-  <li>En primer lugar, el contexto no se crea en el archivo<b> &lt;tomcat5&gt;/conf/server.xml</b>. Se crea en un archivo<b> strutspersonne.xml </b>ubicado en la carpeta<b> &lt;tomcat5&gt;/conf/Catalina/localhost</b>:
+  <li>en primer lugar, la creación del contexto no se realiza en el archivo <b>&lt;tomcat5&gt;/conf/server.xml</b>. Se realiza en un archivo <b>strutspersonne.xml </b>ubicado en la carpeta <b>&lt;tomcat5&gt;/conf/Catalina/localhost</b>:
   </li>
 </ul>
 
-<p><img src="images/100000000000017000000100C0361CD4.png" width="368" height="256" style="width:9.735cm;height:6.772cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017000000100C0361CD4.png" /></p>
+<p><img src="images/100000000000017000000100C0361CD4.png" width="368" height="256" style="width:9.735cm;height:6.773cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017000000100C0361CD4.png" /></p>
 <ul>
-  <li>El contenido del archivo<b> strutspersonne.xml </b>(es probable que su nombre pueda ser cualquiera) es el siguiente:
+  <li>El contenido del archivo <b>strutspersonne.xml </b>(es probable que, en realidad, su nombre pueda ser cualquiera) es el siguiente:
   </li>
 </ul>
 

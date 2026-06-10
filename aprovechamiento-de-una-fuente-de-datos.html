@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/trabajar-con-una-fuente-de-datos.html">
+        <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/aprovechamiento-de-una-fuente-de-datos.html">
       
       
-        <link rel="prev" href="creacion-de-un-complemento.html">
+        <link rel="prev" href="creacion-de-un-plugin.html">
       
       
         <link rel="next" href="anexos.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>9. Trabajar con una fuente de datos - Introducción a Struts 1.x a través de ejemplos</title>
+        <title>9. Aprovechamiento de una fuente de datos - Introducción a Struts 1.x a través de ejemplos</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#9-trabajar-con-una-fuente-de-datos" class="md-skip">
+        <a href="#9-aprovechamiento-de-una-fuente-de-datos" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              9. Trabajar con una fuente de datos
+              9. Aprovechamiento de una fuente de datos
             
           </span>
         </div>
@@ -303,14 +305,14 @@
   
   
     <li class="md-nav__item">
-      <a href="informacion-general.html" class="md-nav__link">
+      <a href="generalidades.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -492,14 +494,14 @@
   
   
     <li class="md-nav__item">
-      <a href="creacion-de-un-complemento.html" class="md-nav__link">
+      <a href="creacion-de-un-plugin.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Creación de un complemento
+    8. Creación de un plugin
   
 
     
@@ -535,7 +537,7 @@
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -546,14 +548,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="trabajar-con-una-fuente-de-datos.html" class="md-nav__link md-nav__link--active">
+      <a href="aprovechamiento-de-una-fuente-de-datos.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -640,22 +642,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#93-vistas" class="md-nav__link">
+  <a href="#93-las-vistas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9.3. Vistas
+        9.3. Las vistas
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="9.3. Vistas">
+    <nav class="md-nav" aria-label="9.3. Las vistas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#931-la-vista-errorsjsp" class="md-nav__link">
+  <a href="#931-la-vista-erreursjsp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9.3.1. La vista errors.jsp
+        9.3.1. La vista erreurs.jsp
       
     </span>
   </a>
@@ -679,10 +681,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#94-la-accion-list" class="md-nav__link">
+  <a href="#94-la-accion-liste" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9.4. La acción /list
+        9.4. La acción /liste
       
     </span>
   </a>
@@ -701,10 +703,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#96-pruebas" class="md-nav__link">
+  <a href="#96-las-pruebas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        9.6. Pruebas
+        9.6. Las pruebas
       
     </span>
   </a>
@@ -785,32 +787,32 @@
 
 
 
-<h1 id="9-trabajar-con-una-fuente-de-datos">9. <span style="color: #365f91">Trabajar con una fuente de datos</span></h1>
-<p>Aquí, nuestro objetivo es sentar las bases para trabajar con bases de datos dentro de una aplicación Struts.</p>
+<h1 id="9-aprovechamiento-de-una-fuente-de-datos">9. <span style="color: #365f91">Aprovechamiento de una fuente de datos</span></h1>
+<p>Aquí nos proponemos sentar las bases para la explotación de bases de datos dentro de una aplicación Struts.</p>
 <h2 id="91-la-aplicacion-struts-listarticles">9.1. <span style="color: #4f81bd">La aplicación Struts /listarticles</span></h2>
-<p>Queremos mostrar el contenido de una tabla que almacena las características de los artículos vendidos por una tienda. </p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000000A500000086752DCB7C.png" width="165" height="134" style="display:inline-block; margin:4px;width:4.366cm;height:3.545cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A500000086752DCB7C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>código
+<p>Queremos mostrar el contenido de una tabla que registra las características de los artículos vendidos por una tienda. </p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000A500000086752DCB7C.png" width="165" height="134" style="display:inline-block; margin:4px;width:4.366cm;height:3.545cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A500000086752DCB7C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>code
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">código de artículo - clave principal</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nombre
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">código del artículo - clave primaria</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nom
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">nombre del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>precio
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">nombre del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>prix
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">precio del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Stock actual
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">precio del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>stockActuel
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Stock actual del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Stock mínimo
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Stock actual del artículo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>stockMinimum
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Nivel de stock por debajo del cual</div><div style="margin:0 0 0.5em 0">debe iniciarse una reposición</div></td></tr></table></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">stock por debajo del cual</div><div style="margin:0 0 0.5em 0">se debe iniciar un reabastecimiento</div></td></tr></table></td></tr></table>
 
-<p>La tabla contiene lo siguiente:</p>
+<p>El contenido de la tabla es el siguiente:</p>
 <p><img src="images/10000000000001BA000000E4F17E5C65.png" width="442" height="228" style="width:11.693cm;height:6.033cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BA000000E4F17E5C65.png" /></p>
-<p>La aplicación <strong>listarticles</strong> mostrará la misma información (aunque de forma menos elegante) en una página web:</p>
+<p>La aplicación <strong>listarticles</strong> nos dará el mismo resultado (aunque de peor calidad) en una página web:</p>
 <p><img src="images/10000000000001D3000001591615758A.png" width="467" height="345" style="width:12.354cm;height:9.126cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D3000001591615758A.png" /></p>
-<h2 id="92-configuracion-de-la-aplicacion-struts-listarticles">9.2. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Configuración de la aplicación Struts /listarticles</span></strong></span></h2>
+<h2 id="92-configuracion-de-la-aplicacion-struts-listarticles">9.2. <span style="color: #4f81bd">Configuración de la aplicación Struts /listarticles</span></h2>
 <p>El archivo web.xml de la aplicación es estándar:</p>
 <p><mark style="background-color: #fff5ce">web.xml</mark></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;</span>
@@ -878,41 +880,41 @@
 <a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
 <h3 id="921-fuentes-de-datos">9.2.1. <span style="color: #4f81bd">Fuentes de datos</span></h3>
-<p>La sección <strong>&lt;data-sources&gt;</strong> se utiliza para declarar todas las fuentes de datos de la aplicación, cada una de las cuales se describe mediante una sección <strong>&lt;data-source&gt;</strong>. Esta etiqueta admite varios atributos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<p>La sección <strong>&lt;data-sources&gt;</strong> permite declarar todas las fuentes de datos de la aplicación, cada una de las cuales se describe mediante una sección <strong>&lt;data-source&gt;</strong>. Esta etiqueta admite varios atributos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>key
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">identifica la fuente de datos cuando hay varias fuentes.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">identifica la fuente de datos cuando hay varias.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>driverClass
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">el nombre de la clase que se va a instanciar para acceder a la base de datos. Esta clase suele encontrarse en una biblioteca de clases (.jar) proporcionada por el proveedor del SGBD. Esta biblioteca contiene el controlador JDBC para el acceso a la base de datos. La propiedad <b>driverClass </b>especifica este controlador. El archivo .jar que contiene las clases de acceso al SGBD se colocará en la carpeta WEB-INF/lib de la aplicación.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">el nombre de la clase que se debe instanciar para acceder a la base de datos. Esta clase se encuentra generalmente en una biblioteca de clases (.jar) suministrada por el editor de SGBD. Esta biblioteca contiene el controlador JDBC de acceso a la base de datos. La propiedad <b>driverClass </b>designa este controlador. El archivo .jar de las clases de acceso a SGBD se colocará en la carpeta WEB-INF/lib de la aplicación.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>url
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Cadena de conexión a una base de datos específica. El controlador JDBC permite acceder a todas las bases de datos gestionadas por el SGBD. La propiedad «url» nos permite especificar cuál de ellas vamos a utilizar.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>usuario, contraseña
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">cadena de conexión a una base de datos concreta. De hecho, el controlador JDBC permite el acceso a todas las bases de datos gestionadas por SGBD. La propiedad url nos permite indicar cuál vamos a utilizar.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>user, password
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">El acceso a la base de datos está protegido. El SGBD gestiona a los usuarios identificados mediante un nombre de usuario y una contraseña. Estos se especifican en los atributos user y password de la etiqueta.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">El acceso a las bases de datos está protegido. El SGBD gestiona usuarios identificados mediante un nombre de usuario y una contraseña. Estos se especifican en los atributos user y password de la etiqueta.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>minCount, maxCount
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Struts gestiona un grupo de conexiones al SGBD. Abrir una conexión a un SGBD es una operación que consume muchos recursos en términos de tiempo y memoria. En lugar de abrir y cerrar una conexión al SGBD para cada solicitud realizada a la aplicación, la aplicación gestiona un grupo de n conexiones, donde n está en el rango [minCount, maxCount]. Si, durante una solicitud, la aplicación necesita una conexión:</div><div style="margin:0 0 0.5em 0">- intentará obtener una del grupo de conexiones. Si encuentra una libre, la utiliza.</div><div style="margin:0 0 0.5em 0">- si no hay conexiones libres en el grupo y hay menos de maxCount conexiones en el grupo, se abre una nueva conexión y se añade al grupo. La consulta actual puede utilizarla.</div><div style="margin:0 0 0.5em 0">- Si no hay conexiones libres y no hay forma de crear una nueva, la solicitud se pone en espera.</div><div style="margin:0 0 0.5em 0">Cuando la solicitud actual cierra la conexión, en realidad no se cierra, sino que se devuelve al grupo.</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Struts gestionará un grupo de conexiones a SGBD. Abrir una conexión a SGBD es una operación que consume muchos recursos de tiempo y memoria. En lugar de abrir y cerrar una conexión con SGBD para cada una de las solicitudes que se realicen en la aplicación, esta gestiona un grupo de n conexiones, donde n está en el intervalo [minCount, maxCount]. Si durante una solicitud la aplicación necesita una conexión:</div><div style="margin:0 0 0.5em 0">- intentará obtener una del grupo de conexiones. Si encuentra una libre, la utilizará.</div><div style="margin:0 0 0.5em 0">- si no hay conexiones libres en el grupo y hay menos de maxCount conexiones en el grupo, se abre una nueva conexión y se añade al grupo. La solicitud actual podrá utilizarla.</div><div style="margin:0 0 0.5em 0">- Si no hay conexiones libres y no hay forma de crear una nueva, la solicitud se pone en espera.</div><div style="margin:0 0 0.5em 0">Cuando la consulta actual cierra la conexión, esta no se cierra realmente, sino que se devuelve al grupo.</div></td></tr></table>
 
-<p>Aquí, tenemos las siguientes propiedades:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>clave
+<p>Aquí tenemos las siguientes propiedades:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>key
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>dbarticles</b>: este es el nombre con el que se identificará el origen de datos en el contexto de la aplicación</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>dbarticles</b>: es el nombre con el que se identificará la fuente de datos en el contexto de la aplicación</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>driverClass
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>com.mysql.jdbc.Driver</b>. Estamos utilizando una base de datos MySQL.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>com.mysql.jdbc.Driver</b>. Utilizamos una base de datos MySQL.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>url
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>jdbc:mysql://localhost/dbarticles</b>. La base de datos se llama dbarticles y se encuentra en el equipo local.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>usuario, contraseña
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>jdbc:mysql://localhost/dbarticles</b>. La base de datos se llama dbarticles y se encuentra en el equipo local.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>user, password
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>admarticles, mdparticles</b>. A este usuario se le han concedido privilegios completos sobre la base de datos <b>dbarticles</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>admarticles, mdparticles</b>. Se ha definido a este usuario con todos los privilegios sobre la base de datos <b>dbarticles</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>minCount, maxCount
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>2, 5</b>. Mínimo de 2 conexiones en el grupo, máximo de 5.</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>2, 5</b>. Mínimo de 2 conexiones en el grupo, máximo de 5.</div></td></tr></table>
 
 <h3 id="922-acciones">9.2.2. <span style="color: #4f81bd">Acciones</span></h3>
 <p>Las acciones declaradas en el archivo de configuración de Struts son las siguientes:</p>
@@ -923,11 +925,11 @@
 <a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
 <a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 </code></pre></div>
-<p>La única acción se llama <strong>/list</strong> y está asociada a la clase <strong>istia.st.struts.articles.ListeArticlesAction</strong>. Esta acción termina mostrando:</p>
+<p>La única acción se llama <strong>/liste</strong> y está asociada a la clase <strong>istia.st.struts.articles.ListeArticlesAction</strong>. Esta acción finaliza con la visualización de:</p>
 <ul>
   <li>la página de artículos (<b>/vues/listarticles.jsp</b>)
   </li>
-  <li>la página de error (<b>/views/errors.jsp</b>)
+  <li>la página de errores (<b>/vues/erreurs.jsp</b>)
   </li>
 </ul>
 
@@ -941,10 +943,10 @@
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>errors.footer=&lt;/ul&gt;
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>erreur.dbarticles=&lt;li&gt;Erreur d&#39;accès à la base des articles ({0})&lt;/li&gt;
 </code></pre></div>
-<p>Solo puede producirse un error: un error de acceso a la base de datos. De hecho, existen varios tipos de errores posibles, todos agrupados bajo el mismo mensaje de error. Sin embargo, la causa exacta del error se especificará en el parámetro <strong>{0}</strong>.</p>
-<h2 id="93-vistas">9.3. <span style="color: #4f81bd">Vistas</span></h2>
-<h3 id="931-la-vista-errorsjsp">9.3.1. <span style="color: #4f81bd">La vista errors.jsp</span></h3>
-<p>Esta vista debe mostrar una lista de errores. Ya nos hemos encontrado con ella varias veces.</p>
+<p>Solo puede producirse un error: un error de acceso a la base de datos. En realidad, hay varios tipos de errores posibles, todos ellos agrupados en el mismo mensaje de error. No obstante, la causa exacta del error se especificará en el parámetro <strong>{0}</strong>.</p>
+<h2 id="93-las-vistas">9.3. <span style="color: #4f81bd">Las vistas</span></h2>
+<h3 id="931-la-vista-erreursjsp">9.3.1. <span style="color: #4f81bd">La vista erreurs.jsp</span></h3>
+<p>Esta vista debe mostrar una lista de errores. Ya nos hemos encontrado con ella en varias ocasiones.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-html.tld&quot; prefix=&quot;html&quot; %&gt;
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 <a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -957,15 +959,15 @@
 <a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Esta vista simplemente muestra la lista de errores utilizando la etiqueta <strong>&lt;html:errors/&gt;</strong>.</p>
+<p>Esta vista se limita a mostrar la lista de errores con la etiqueta <strong>&lt;html:errors/&gt;</strong>.</p>
 <h3 id="932-la-vista-listarticlesjsp">9.3.2. <span style="color: #4f81bd">La vista listarticles.jsp</span></h3>
 <p>Esta vista debe mostrar el contenido de la tabla ARTICLES de la base de datos. Su código es el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-bean.tld&quot; prefix=&quot;bean&quot; %&gt;
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="err">&lt;</span>%@ taglib uri=&quot;/WEB-INF/struts-logic.tld&quot; prefix=&quot;logic&quot; %&gt;
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
 <a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="err">&lt;</span>%
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    // listarticles : ArrayList dans la requête
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    // listArticles(i) : tableau (String[5]) de 5 éléments 
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>     // listarticles: ArrayList en la consulta
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>     // listArticles(i): matriz (String[5]) de 5 elementos 
 <a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>%&gt;
 <a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>
 <a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
@@ -987,7 +989,7 @@
 <a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>    <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>    
 </code></pre></div>
-<p>La acción <strong>/list</strong> colocará el contenido de la tabla ARTICLES en un objeto <em>ArrayList</em> denominado <strong>listArticles</strong> en la solicitud. Cada elemento del objeto <strong>listArticles</strong> es una matriz de 5 cadenas que representan los 5 datos (código, nombre, precio, stock actual, stock mínimo) asociados a un artículo de la tabla. La vista debe mostrar el contenido del objeto <strong>listArticles</strong> en una tabla HTML. Para ello, utiliza la etiqueta <strong>&lt;logic:iterate&gt;</strong>:</p>
+<p>La acción <strong>/liste</strong> colocará el contenido de la tabla ARTICLES en un objeto <em>ArrayList</em> situado en la consulta con el nombre <strong>listArticles</strong>. Cada elemento del objeto <strong>listArticles</strong> es una matriz de 5 cadenas de caracteres que representan los 5 datos (código, nombre, precio, stockActuel, stockMinimum) relacionados con un artículo de la tabla. La vista debe mostrar el contenido del objeto <strong>listArticles</strong> en una tabla HTML. Para ello, utiliza la etiqueta <strong>&lt;logic:iterate&gt;</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="w">            </span><span class="nt">&lt;logic:iterate</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;ligne&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;listArticles&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">                </span><span class="nt">&lt;tr&gt;</span>
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">                    </span><span class="nt">&lt;logic:iterate</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;colonne&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;ligne&quot;</span><span class="nt">&gt;</span>
@@ -996,13 +998,13 @@
 <a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">                </span><span class="nt">&lt;/tr&gt;</span>
 <a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">            </span><span class="nt">&lt;/logic:iterate&gt;</span>
 </code></pre></div>
-<p>Aquí hay dos iteraciones. La primera recorre los elementos del objeto <strong>ArrayList listArticles</strong>. El elemento actual de <strong>listArticles</strong> se denomina aquí <strong>row</strong>. El elemento <strong>row</strong> representa un objeto <strong>String[5]</strong> que se recorre mediante la segunda iteración. El elemento de esta segunda iteración se denomina <strong>column</strong>. Representa el elemento actual de una matriz de cadenas y, por lo tanto, es una cadena (código, nombre, precio, stockActual, stockMínimo). Su valor se muestra mediante la etiqueta <strong>&lt;bean:write&gt;</strong>.</p>
-<p>La vista utiliza etiquetas de las bibliotecas <strong>struts-logic</strong> y <strong>struts-bean</strong>. Por lo tanto, debes declarar su uso:</p>
+<p>Aquí hay dos iteraciones. La primera recorre los elementos del objeto <strong>ArrayList listArticles</strong>. El elemento actual de <strong>listArticles</strong> se denomina aquí <strong>línea</strong>. El elemento <strong>línea</strong> representa un objeto <strong>String[5]</strong> que se recorre mediante la segunda iteración. El elemento de esta segunda iteración se denomina <strong>columna</strong>. Representa el elemento actual de una matriz de cadenas de caracteres y, por lo tanto, es una cadena de caracteres (código, nombre, precio, stockActuel, stockMinimum). Su valor se muestra mediante la etiqueta <strong>&lt;bean:write&gt;</strong>.</p>
+<p>La vista utiliza etiquetas de las bibliotecas <strong>struts-logic</strong> y <strong>struts-bean</strong>. Por lo tanto, es necesario declarar su uso:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>&lt;%@ taglib uri=&quot;/WEB-INF/struts-bean.tld&quot; prefix=&quot;bean&quot; %&gt;
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>&lt;%@ taglib uri=&quot;/WEB-INF/struts-logic.tld&quot; prefix=&quot;logic&quot; %&gt;
 </code></pre></div>
-<h2 id="94-la-accion-list">9.4. <span style="color: #4f81bd">La acción /list</span></h2>
-<p>El objetivo de la acción <strong>/list</strong> es incluir un objeto <em>ArrayList</em> que represente el contenido de la tabla ARTICLES en la solicitud, de modo que una vista pueda utilizarlo. Su código es el siguiente:</p>
+<h2 id="94-la-accion-liste">9.4. <span style="color: #4f81bd">La acción /liste</span></h2>
+<p>La acción <strong>/liste</strong> tiene como objetivo incluir en la solicitud un objeto <em>ArrayList</em> que representa el contenido de la tabla ARTICLES, para que una vista pueda utilizarlo. Su código es el siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.struts.articles</span><span class="p">;</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
 <a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
@@ -1032,35 +1034,35 @@
 <a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a><span class="w">        </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span>
 <a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a><span class="w">        </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="w"> </span><span class="n">ServletException</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a>
-<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a><span class="w">         </span><span class="c1">// reads the contents of a connection&#39;s items table</span>
-<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a><span class="w">         </span><span class="c1">// performed at context init</span>
-<a id="__codelineno-24-32" name="__codelineno-24-32" href="#__codelineno-24-32"></a><span class="w">         </span><span class="c1">// retrieve the dbarticles data source</span>
+<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a><span class="w">         </span><span class="c1">// lee el contenido de la tabla de artículos de una conexión</span>
+<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a><span class="w">         </span><span class="c1">// establecida al iniciar el contexto</span>
+<a id="__codelineno-24-32" name="__codelineno-24-32" href="#__codelineno-24-32"></a><span class="w">         </span><span class="c1">//: se recupera la fuente de datos dbarticles</span>
 <a id="__codelineno-24-33" name="__codelineno-24-33" href="#__codelineno-24-33"></a><span class="w">        </span><span class="n">DataSource</span><span class="w"> </span><span class="n">dataSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">getDataSource</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;dbarticles&quot;</span><span class="p">);</span>
 <a id="__codelineno-24-34" name="__codelineno-24-34" href="#__codelineno-24-34"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dataSource</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-24-35" name="__codelineno-24-35" href="#__codelineno-24-35"></a><span class="w">             </span><span class="c1">// the data source could not be created</span>
+<a id="__codelineno-24-35" name="__codelineno-24-35" href="#__codelineno-24-35"></a><span class="w">             </span><span class="c1">// no se ha podido crear la fuente de datos</span>
 <a id="__codelineno-24-36" name="__codelineno-24-36" href="#__codelineno-24-36"></a><span class="w">            </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
 <a id="__codelineno-24-37" name="__codelineno-24-37" href="#__codelineno-24-37"></a><span class="w">            </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="w">    </span><span class="s">&quot;dbarticles&quot;</span><span class="p">,</span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;erreur.dbarticles&quot;</span><span class="p">,</span><span class="s">&quot;La source de données n&#39;a pu être créée&quot;</span><span class="p">));</span>
 <a id="__codelineno-24-38" name="__codelineno-24-38" href="#__codelineno-24-38"></a><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">saveErrors</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">erreurs</span><span class="p">);</span>
 <a id="__codelineno-24-39" name="__codelineno-24-39" href="#__codelineno-24-39"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherErreurs&quot;</span><span class="p">);</span>
 <a id="__codelineno-24-40" name="__codelineno-24-40" href="#__codelineno-24-40"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-24-41" name="__codelineno-24-41" href="#__codelineno-24-41"></a><span class="w">         </span><span class="c1">// here the data source exists - we use it Conne        ction connexion = null;</span>
+<a id="__codelineno-24-41" name="__codelineno-24-41" href="#__codelineno-24-41"></a><span class="w">         </span><span class="c1">// aquí la fuente de datos existe; la utilizamos         Conexión conexión = null;</span>
 <a id="__codelineno-24-42" name="__codelineno-24-42" href="#__codelineno-24-42"></a><span class="w">        </span><span class="n">Statement</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-24-43" name="__codelineno-24-43" href="#__codelineno-24-43"></a><span class="w">        </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-24-44" name="__codelineno-24-44" href="#__codelineno-24-44"></a><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">requête</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-24-45" name="__codelineno-24-45" href="#__codelineno-24-45"></a><span class="w">        </span><span class="n">ArrayList</span><span class="w"> </span><span class="n">alArticles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="p">();</span>
-<a id="__codelineno-24-46" name="__codelineno-24-46" href="#__codelineno-24-46"></a><span class="w">         </span><span class="c1">// error handling</span>
+<a id="__codelineno-24-46" name="__codelineno-24-46" href="#__codelineno-24-46"></a><span class="w">         </span><span class="c1">// gestionamos los errores</span>
 <a id="__codelineno-24-47" name="__codelineno-24-47" href="#__codelineno-24-47"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-24-48" name="__codelineno-24-48" href="#__codelineno-24-48"></a><span class="w">             </span><span class="c1">// get a connection</span>
+<a id="__codelineno-24-48" name="__codelineno-24-48" href="#__codelineno-24-48"></a><span class="w">             </span><span class="c1">// obtener una conexión</span>
 <a id="__codelineno-24-49" name="__codelineno-24-49" href="#__codelineno-24-49"></a><span class="w">            </span><span class="n">connexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
-<a id="__codelineno-24-50" name="__codelineno-24-50" href="#__codelineno-24-50"></a><span class="w">             </span><span class="c1">// prepare query SQL</span>
+<a id="__codelineno-24-50" name="__codelineno-24-50" href="#__codelineno-24-50"></a><span class="w">             </span><span class="c1">// preparar la consulta SQL</span>
 <a id="__codelineno-24-51" name="__codelineno-24-51" href="#__codelineno-24-51"></a><span class="w">            </span><span class="n">requête</span><span class="w"> </span><span class="o">=</span>
 <a id="__codelineno-24-52" name="__codelineno-24-52" href="#__codelineno-24-52"></a><span class="w">                </span><span class="s">&quot;select code, nom, prix, stockActuel, stockMinimum from articles order by nom&quot;</span><span class="p">;</span>
-<a id="__codelineno-24-53" name="__codelineno-24-53" href="#__codelineno-24-53"></a><span class="w">             </span><span class="c1">// execute it</span>
+<a id="__codelineno-24-53" name="__codelineno-24-53" href="#__codelineno-24-53"></a><span class="w">             </span><span class="c1">// ejecutarla</span>
 <a id="__codelineno-24-54" name="__codelineno-24-54" href="#__codelineno-24-54"></a><span class="w">            </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">connexion</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
 <a id="__codelineno-24-55" name="__codelineno-24-55" href="#__codelineno-24-55"></a><span class="w">            </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span><span class="n">requête</span><span class="p">);</span>
-<a id="__codelineno-24-56" name="__codelineno-24-56" href="#__codelineno-24-56"></a><span class="w">             </span><span class="c1">// exploit results</span>
+<a id="__codelineno-24-56" name="__codelineno-24-56" href="#__codelineno-24-56"></a><span class="w">             </span><span class="c1">// analizar los resultados</span>
 <a id="__codelineno-24-57" name="__codelineno-24-57" href="#__codelineno-24-57"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-24-58" name="__codelineno-24-58" href="#__codelineno-24-58"></a><span class="w">                 </span><span class="c1">// save current line</span>
+<a id="__codelineno-24-58" name="__codelineno-24-58" href="#__codelineno-24-58"></a><span class="w">                 </span><span class="c1">// guardar la línea actual</span>
 <a id="__codelineno-24-59" name="__codelineno-24-59" href="#__codelineno-24-59"></a><span class="w">                </span><span class="n">alArticles</span><span class="p">.</span><span class="na">add</span><span class="p">(</span>
 <a id="__codelineno-24-60" name="__codelineno-24-60" href="#__codelineno-24-60"></a><span class="w">                    </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-24-61" name="__codelineno-24-61" href="#__codelineno-24-61"></a><span class="w">                        </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">&quot;code&quot;</span><span class="p">),</span>
@@ -1068,53 +1070,53 @@
 <a id="__codelineno-24-63" name="__codelineno-24-63" href="#__codelineno-24-63"></a><span class="w">                        </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">&quot;prix&quot;</span><span class="p">),</span>
 <a id="__codelineno-24-64" name="__codelineno-24-64" href="#__codelineno-24-64"></a><span class="w">                        </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">&quot;stockactuel&quot;</span><span class="p">),</span>
 <a id="__codelineno-24-65" name="__codelineno-24-65" href="#__codelineno-24-65"></a><span class="w">                        </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">&quot;stockMinimum&quot;</span><span class="p">)});</span>
-<a id="__codelineno-24-66" name="__codelineno-24-66" href="#__codelineno-24-66"></a><span class="w">                </span><span class="c1">// next line</span>
+<a id="__codelineno-24-66" name="__codelineno-24-66" href="#__codelineno-24-66"></a><span class="w">                </span><span class="c1">// línea siguiente</span>
 <a id="__codelineno-24-67" name="__codelineno-24-67" href="#__codelineno-24-67"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="c1">//while</span>
-<a id="__codelineno-24-68" name="__codelineno-24-68" href="#__codelineno-24-68"></a><span class="w">             </span><span class="c1">// free up resources</span>
+<a id="__codelineno-24-68" name="__codelineno-24-68" href="#__codelineno-24-68"></a><span class="w">             </span><span class="c1">// liberar recursos</span>
 <a id="__codelineno-24-69" name="__codelineno-24-69" href="#__codelineno-24-69"></a><span class="w">            </span><span class="n">rs</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
 <a id="__codelineno-24-70" name="__codelineno-24-70" href="#__codelineno-24-70"></a><span class="w">            </span><span class="n">st</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
 <a id="__codelineno-24-71" name="__codelineno-24-71" href="#__codelineno-24-71"></a><span class="w">            </span><span class="n">connexion</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
 <a id="__codelineno-24-72" name="__codelineno-24-72" href="#__codelineno-24-72"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-24-73" name="__codelineno-24-73" href="#__codelineno-24-73"></a><span class="w">             </span><span class="c1">// errors have occurred</span>
+<a id="__codelineno-24-73" name="__codelineno-24-73" href="#__codelineno-24-73"></a><span class="w">             </span><span class="c1">// se han producido errores</span>
 <a id="__codelineno-24-74" name="__codelineno-24-74" href="#__codelineno-24-74"></a><span class="w">            </span><span class="n">ActionErrors</span><span class="w"> </span><span class="n">erreurs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActionErrors</span><span class="p">();</span>
 <a id="__codelineno-24-75" name="__codelineno-24-75" href="#__codelineno-24-75"></a><span class="w">            </span><span class="n">erreurs</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">&quot;dbarticles&quot;</span><span class="p">,</span><span class="k">new</span><span class="w"> </span><span class="n">ActionError</span><span class="p">(</span><span class="s">&quot;erreur.dbarticles&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="na">getMessage</span><span class="p">()));</span>
 <a id="__codelineno-24-76" name="__codelineno-24-76" href="#__codelineno-24-76"></a><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">saveErrors</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">erreurs</span><span class="p">);</span>
 <a id="__codelineno-24-77" name="__codelineno-24-77" href="#__codelineno-24-77"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherErreurs&quot;</span><span class="p">);</span>
 <a id="__codelineno-24-78" name="__codelineno-24-78" href="#__codelineno-24-78"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-24-79" name="__codelineno-24-79" href="#__codelineno-24-79"></a><span class="w">         </span><span class="c1">// it&#39;s good</span>
+<a id="__codelineno-24-79" name="__codelineno-24-79" href="#__codelineno-24-79"></a><span class="w">         </span><span class="c1">// Todo bien</span>
 <a id="__codelineno-24-80" name="__codelineno-24-80" href="#__codelineno-24-80"></a><span class="w">        </span><span class="n">request</span><span class="p">.</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;listArticles&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">alArticles</span><span class="p">);</span>
 <a id="__codelineno-24-81" name="__codelineno-24-81" href="#__codelineno-24-81"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mapping</span><span class="p">.</span><span class="na">findForward</span><span class="p">(</span><span class="s">&quot;afficherListeArticles&quot;</span><span class="p">);</span>
 <a id="__codelineno-24-82" name="__codelineno-24-82" href="#__codelineno-24-82"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">//execute</span>
-<a id="__codelineno-24-83" name="__codelineno-24-83" href="#__codelineno-24-83"></a><span class="p">}</span><span class="w"> </span><span class="c1">//class</span>
+<a id="__codelineno-24-83" name="__codelineno-24-83" href="#__codelineno-24-83"></a><span class="p">}</span><span class="w"> </span><span class="c1">//classe</span>
 </code></pre></div>
-<p>Es probable que el lector sea capaz de captar la esencia del código anterior. Nos centraremos únicamente en el único elemento nuevo: el uso de un objeto <strong>DataSource</strong> proporcionado por el marco Struts. Este objeto <em>DataSource</em> representa el grupo de conexiones configurado por la sección <strong>&lt;data-source key=&quot;dbarticles&quot;&gt;</strong> del archivo de configuración. Tras su creación, el objeto <em>DataSource</em> se colocó en el contexto de la aplicación para que todos los objetos de ese contexto pudieran acceder a él. Por lo tanto, se recupera de la siguiente manera:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="w">         </span><span class="c1">// retrieve the dbarticles data source</span>
+<p>El lector seguramente es capaz de comprender la esencia del código anterior. Nos detendremos únicamente en la única novedad: el uso de un objeto <strong>DataSource</strong> proporcionado por el framework Struts. Este objeto <em>DataSource</em> representa el grupo de conexiones configurado por la sección <strong>&lt;data-source key=&quot;dbarticles&quot;&gt;</strong> del archivo de configuración. El objeto <em>DataSource</em> se ha colocado, tras su creación, en el contexto de la aplicación para que todos los objetos de dicho contexto puedan acceder a él. Por lo tanto, se recupera de la siguiente manera:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="w">         </span><span class="c1">// se está recuperando la fuente de datos dbarticles</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">        </span><span class="n">DataSource</span><span class="w"> </span><span class="n">dataSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">getDataSource</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;dbarticles&quot;</span><span class="p">);</span>
 </code></pre></div>
-<p>Aquí solicitamos la fuente de datos identificada por la clave «dbarticles». Si obtenemos un puntero <em>nulo</em>, significa que la fuente de datos no se pudo crear durante la inicialización de la aplicación. En este caso, registramos el error en un objeto <strong>ActionErrors</strong> y redirigimos a la página de error identificada por la clave «<strong>afficherErreurs</strong>» en el archivo de configuración:</p>
+<p>Aquí solicitamos la fuente de datos identificada por la clave «dbarticles». Si recuperamos un puntero <em>null</em>, significa que la fuente de datos no se pudo crear durante la inicialización de la aplicación. En este caso, anotamos el error en un objeto <strong>ActionErrors</strong> y pasamos el control a la página de errores identificada por la clave «afficherErreurs» en el archivo de configuración:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="w">        </span><span class="nt">&lt;action</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/liste&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;istia.st.struts.articles.ListeArticlesAction&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherListeArticles&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/listarticles.jsp&quot;</span><span class="nt">/&gt;</span>
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">            </span><span class="nt">&lt;forward</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;afficherErreurs&quot;</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/vues/erreurs.jsp&quot;</span><span class="nt">/&gt;</span>
 <a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">        </span><span class="nt">&lt;/action&gt;</span>
 <a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 </code></pre></div>
-<p>Una vez obtenida la fuente de datos, tenemos acceso al grupo de conexiones. Se establece una conexión con la base de datos mediante el siguiente código:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="w">             </span><span class="c1">// get a connection</span>
+<p>Una vez obtenida la fuente de datos, tenemos acceso al grupo de conexiones. Se establece una conexión con la base de datos mediante el código:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="w">             </span><span class="c1">// obtener una conexión</span>
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">            </span><span class="n">Connection</span><span class="w"> </span><span class="n">connexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataSource</span><span class="p">.</span><span class="na">getConnection</span><span class="p">();</span>
 </code></pre></div>
-<p>En este caso, el grupo de conexiones nos proporcionará una conexión reutilizada o una recién creada si aún hay conexiones disponibles.</p>
+<p>En este caso, el grupo nos proporcionará una conexión reciclada o una nueva, si aún es posible crearla.</p>
 <h2 id="95-implementacion">9.5. <span style="color: #4f81bd">Implementación</span></h2>
 <p>El contexto de la aplicación se define en el archivo de configuración <strong>server.xml</strong> de Tomcat:</p>
 <p><strong>&lt;Context path=&quot;/listarticles&quot; reloadable=&quot;true&quot; docBase=&quot;E:\data\serge\web\struts\articles\liste&quot; /&gt;</strong></p>
-<p>La estructura de directorios de la aplicación es la siguiente:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000014D0000008EF656760E.png" width="333" height="142" style="display:inline-block; margin:4px;width:8.809cm;height:3.755cm;" class="odt-zoomable" data-zoom-src="images/100000000000014D0000008EF656760E.png" /><img src="images/10000000000001C3000000DE66BCA429.png" width="451" height="222" style="display:inline-block; margin:4px;width:11.931cm;height:5.874cm;" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000DE66BCA429.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;" colspan="2"><img src="images/100000000000016A000001830D7623DD.png" width="362" height="387" style="display:inline-block; margin:4px;width:9.576cm;height:10.238cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A000001830D7623DD.png" /><img src="images/100000000000014D00000053C0C9D216.png" width="333" height="83" style="display:inline-block; margin:4px;width:8.809cm;height:2.196cm;" class="odt-zoomable" data-zoom-src="images/100000000000014D00000053C0C9D216.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;" colspan="2"><img src="images/10000000000001D90000006AEC167657.png" width="473" height="106" style="display:inline-block; margin:4px;width:12.513cm;height:2.805cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D90000006AEC167657.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;">&nbsp;</td></tr></table>
+<p>La estructura de la aplicación es la siguiente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014D0000008EF656760E.png" width="333" height="142" style="display:inline-block; margin:4px;width:8.809cm;height:3.757cm;" class="odt-zoomable" data-zoom-src="images/100000000000014D0000008EF656760E.png" /><img src="images/10000000000001C3000000DE66BCA429.png" width="451" height="222" style="display:inline-block; margin:4px;width:11.931cm;height:5.874cm;" class="odt-zoomable" data-zoom-src="images/10000000000001C3000000DE66BCA429.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" colspan="2"><img src="images/100000000000016A000001830D7623DD.png" width="362" height="387" style="display:inline-block; margin:4px;width:9.576cm;height:10.238cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A000001830D7623DD.png" /><img src="images/100000000000014D00000053C0C9D216.png" width="333" height="83" style="display:inline-block; margin:4px;width:8.809cm;height:2.196cm;" class="odt-zoomable" data-zoom-src="images/100000000000014D00000053C0C9D216.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" colspan="2"><img src="images/10000000000001D90000006AEC167657.png" width="473" height="106" style="display:inline-block; margin:4px;width:12.513cm;height:2.805cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D90000006AEC167657.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
 
-<p>Fíjate en la biblioteca <em>mysql-connector-java-3.0.10-stable-bin.jar</em> en WEB-INF/lib. Este es el archivo que contiene el controlador JDBC para la base de datos MySQL que se utiliza aquí.</p>
-<h2 id="96-pruebas">9.6. <span style="color: #4f81bd">Pruebas</span></h2>
-<p>Iniciamos Tomcat y solicitamos la URL <strong>http://localhost:8080/listarticles/liste.do</strong>:</p>
+<p>Cabe destacar la biblioteca <em>mysql-connector-java-3.0.10-stable-bin.jar</em> en WEB-INF/lib. Es esta la que contiene el controlador JDBC de la base MySQL utilizada aquí.</p>
+<h2 id="96-las-pruebas">9.6. <span style="color: #4f81bd">Las pruebas</span></h2>
+<p>Iniciamos Tomcat y solicitamos el URL <strong>http://localhost:8080/listarticles/liste.do</strong>:</p>
 <p><img src="images/10000000000001D40000015A051021DC.png" width="468" height="346" style="width:12.381cm;height:9.153cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D40000015A051021DC.png" /></p>
 <h2 id="97-una-segunda-fuente-de-datos">9.7. <span style="color: #4f81bd">Una segunda fuente de datos</span></h2>
-<p>Ahora estamos utilizando una segunda fuente de datos ubicada en una base de datos Postgres. Aquí también, los datos se encuentran en una tabla ARTICLES con las mismas columnas que antes. Su contenido es el siguiente:</p>
+<p>Ahora utilizamos una segunda fuente de datos presente en una base de datos Postgres. También en este caso, los datos se encuentran en una tabla ARTICLES con las mismas columnas que antes. Su contenido es el siguiente:</p>
 <p><img src="images/10000000000001420000005A42F75553.png" width="322" height="90" style="width:8.518cm;height:2.381cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001420000005A42F75553.png" /></p>
 <p>Esta nueva fuente de datos se declara en el archivo de configuración de Struts:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="w">    </span><span class="o">&lt;</span><span class="n">data</span><span class="o">-</span><span class="n">sources</span><span class="o">&gt;</span>
@@ -1138,16 +1140,16 @@
 <a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="w">        </span><span class="o">&lt;/</span><span class="n">data</span><span class="o">-</span><span class="n">source</span><span class="o">&gt;</span>
 <a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a><span class="w">    </span><span class="o">&lt;/</span><span class="n">data</span><span class="o">-</span><span class="n">sources</span><span class="o">&gt;</span>
 </code></pre></div>
-<p>La nueva fuente de datos tendrá el identificador (<strong>clave</strong>) <strong>pgdbarticles</strong>. La nueva característica proviene de la clase que implementa la interfaz <strong>javax.sql.DataSource</strong>. La clase predeterminada es <strong>org.apache.struts.util.GenericDataSource,</strong> definida en la biblioteca <strong>struts.jar</strong>. Esta clase quedará obsoleta en futuras versiones de Struts, y para la versión 1.1 se recomienda utilizar la clase <strong>org.apache.commons.dbcp.BasicDataSource</strong> que se encuentra en la biblioteca <strong>commons-dbcp-1.1.jar</strong>. Esta biblioteca no se incluye necesariamente con el paquete Struts. Se puede encontrar en la URL <strong>http://jakarta.apache.org/commons/index.html</strong>, concretamente en <strong>http://jakarta.apache.org/site/binindex.cgi</strong>. Debe descargar el producto denominado Commons DBCP. Para Windows, puede descargar el archivo .zip. Este contiene el código fuente de la biblioteca, así como el archivo .jar correspondiente. Debe extraerlo del archivo .zip y colocarlo en la carpeta WEB-INF/lib de la aplicación. También debe colocar el controlador del SGBD que se esté utilizando en esta misma carpeta:</p>
-<p><img src="images/10000000000001BE0000013139747522.png" width="446" height="305" style="width:11.799cm;height:8.07cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BE0000013139747522.png" /></p>
-<p>Para utilizar esta fuente de datos, modificamos una instrucción en el código de la acción <strong>/list</strong>:</p>
+<p>La nueva fuente tendrá como identificador (<strong>clave</strong>) <strong>pgdbarticles</strong>. La novedad proviene de la clase que implementa la interfaz <strong>javax.sql.DataSource</strong>. La clase por defecto es <strong>org.apache.struts.util.GenericDataSource,</strong> definida en la biblioteca <strong>struts.jar</strong>. Esta clase quedará obsoleta en futuras versiones de Struts y, para Struts 1.1, se recomienda utilizar la clase <strong>org.apache.commons.dbcp.BasicDataSource,</strong> que se encuentra en la biblioteca <strong>commons-dbcp-1.1</strong>. Esta no se incluye necesariamente con el paquete Struts. Se puede encontrar en url <strong>http://jakarta.apache.org/commons/index.html</strong> y, más concretamente, en url <strong>http://jakarta.apache.org/site/binindex.cgi</strong>. Hay que descargar el producto llamado Commons DBCP. En Windows, se puede descargar el archivo .zip. Este contiene el código fuente de la biblioteca, así como el .jar correspondiente. Hay que extraerlo del archivo .zip y colocarlo en la carpeta WEB-INF/lib de la aplicación. También hay que colocar en esa misma carpeta el controlador del SGBD utilizado:</p>
+<p><img src="images/10000000000001BE0000013139747522.png" width="446" height="305" style="width:11.799cm;height:8.068cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BE0000013139747522.png" /></p>
+<p>Para utilizar esta fuente, cambiamos una instrucción en el código de la acción <strong>/liste</strong>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="w">        </span><span class="n">DataSource</span><span class="w"> </span><span class="n">dataSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">getDataSource</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;pgdbarticles&quot;</span><span class="p">);</span>
 </code></pre></div>
-<p>En esta ocasión, solicitamos la fuente de datos denominada <strong>pgdbarticles</strong>, es decir, la fuente de datos de Postgres.</p>
-<p>Solo queda compilarlo todo, iniciar Tomcat y solicitar la URL <strong>http://localhost:8080/listarticles/liste.do</strong>:</p>
+<p>En esta ocasión, solicitamos la fuente de datos denominada <strong>pgdbarticles</strong>, c.a.d. la fuente de datos Postgres.</p>
+<p>Ahora solo nos queda compilarlo todo, iniciar Tomcat y solicitar el URL <strong>http://localhost:8080/listarticles/liste.do</strong>:</p>
 <p><img src="images/10000000000001DD000000FA19D70EAA.png" width="477" height="250" style="width:12.619cm;height:6.615cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DD000000FA19D70EAA.png" /></p>
-<h2 id="98-conclusion">9.8. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Conclusión</span></strong></span></h2>
-<p>Hemos mostrado cómo utilizar un grupo de conexiones para acceder a una base de datos. Tenga en cuenta que aquí no hemos seguido la arquitectura MVC. De hecho, la propia acción <strong>/list</strong> ejecuta las consultas SQL para acceder a los datos. Hubiera sido preferible que llamara a una clase de negocio intermedia que ocultara el hecho de que los datos se están recuperando de un sistema de gestión de bases de datos. Es probable que la clase de negocio creara entonces el grupo de conexiones, y no habría necesidad de declararlo en el archivo de configuración de Struts. He aquí una pista: la presencia de una sección <strong>&lt;data-sources&gt;</strong> en el archivo de configuración puede indicar que nuestra aplicación no sigue la arquitectura MVC.</p>
+<h2 id="98-conclusion">9.8. <span style="color: #4f81bd">Conclusión</span></h2>
+<p>Hemos mostrado cómo utilizar un grupo de conexiones para acceder a una base de datos. Cabe señalar aquí que no hemos respetado la arquitectura MVC. De hecho, la acción <strong>/liste</strong> realiza ella misma las consultas SQL para acceder a los datos. Hubiera sido preferible que se dirigiera a una clase de negocio intermedia que ocultara el hecho de que se van a buscar los datos en un SGBD. Probablemente sería la clase de negocio la que crearía entonces el grupo de conexiones y, por lo tanto, no habría necesidad de declararlo en el archivo de configuración de Struts. Esto es una pista: la presencia de una sección <strong>&lt;data-sources&gt;</strong> en el archivo de configuración puede significar que nuestra aplicación no respeta la arquitectura MVC.</p>
 
 
 

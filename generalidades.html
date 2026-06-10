@@ -12,7 +12,7 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/informacion-general.html">
+        <link rel="canonical" href="https://stahe.github.io/es-struts1x-dec-2003/generalidades.html">
       
       
         <link rel="prev" href="index.html">
@@ -29,7 +29,7 @@
     
     
       
-        <title>1. Información general - Introducción a Struts 1.x a través de ejemplos</title>
+        <title>1. Generalidades - Introducción a Struts 1.x a través de ejemplos</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-informacion-general" class="md-skip">
+        <a href="#1-generalidades" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. Información general
+              1. Generalidades
             
           </span>
         </div>
@@ -319,7 +321,7 @@
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -330,14 +332,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="informacion-general.html" class="md-nav__link md-nav__link--active">
+      <a href="generalidades.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    1. Información general
+    1. Generalidades
   
 
     
@@ -385,10 +387,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-un-enfoque-de-desarrollo-mvc-utilizando-servlets-y-paginas-jsp" class="md-nav__link">
+  <a href="#13-un-enfoque-de-desarrollo-mvc-mediante-servlets-y-paginas-jsp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.3. Un enfoque de desarrollo MVC utilizando servlets y páginas JSP
+        1.3. Un enfoque de desarrollo MVC mediante servlets y páginas JSP
       
     </span>
   </a>
@@ -396,15 +398,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#14-el-enfoque-de-desarrollo-de-struts" class="md-nav__link">
+  <a href="#14-el-proceso-de-desarrollo-struts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.4. El enfoque de desarrollo de STRUTS
+        1.4. El proceso de desarrollo STRUTS
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.4. El enfoque de desarrollo de STRUTS">
+    <nav class="md-nav" aria-label="1.4. El proceso de desarrollo STRUTS">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -419,10 +421,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#142-herramientas-de-desarrollo-de-struts" class="md-nav__link">
+  <a href="#142-las-herramientas-de-desarrollo-struts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.4.2. Herramientas de desarrollo de STRUTS
+        1.4.2. Las herramientas de desarrollo STRUTS
       
     </span>
   </a>
@@ -622,14 +624,14 @@
   
   
     <li class="md-nav__item">
-      <a href="creacion-de-un-complemento.html" class="md-nav__link">
+      <a href="creacion-de-un-plugin.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    8. Creación de un complemento
+    8. Creación de un plugin
   
 
     
@@ -649,14 +651,14 @@
   
   
     <li class="md-nav__item">
-      <a href="trabajar-con-una-fuente-de-datos.html" class="md-nav__link">
+      <a href="aprovechamiento-de-una-fuente-de-datos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    9. Trabajar con una fuente de datos
+    9. Aprovechamiento de una fuente de datos
   
 
     
@@ -713,51 +715,65 @@
 
 
 
-<h1 id="1-informacion-general">1. <span style="color: #365f91">Información general</span></h1>
-<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQA6QXAQMxWnTJVxKtP540otATSay5yygPUSsYhgAI4dHpk?e=iBU2vx">AQUÍ</a>|.</p>
+<h1 id="1-generalidades">1. <span style="color: #365f91">Generalidades</span></h1>
+<p>El PDF del documento está disponible |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQA6QXAQMxWnTJVxKtP540otATSay5yygPUSsYhgAI4dHpk?e=gl6QhW">AQUÍ</a>|.</p>
 <h2 id="11-objetivos">1.1. <span style="color: #4f81bd">Objetivos</span></h2>
-<p>En este artículo, exploraremos un marco de desarrollo llamado <strong>Struts</strong>. Jakarta Struts es un proyecto de la Apache Software Foundation (www.apache.org) diseñado para proporcionar un marco estándar para el desarrollo de aplicaciones web Java basadas en la arquitectura MVC (Modelo-Vista-Controlador). </p>
+<p>Aquí nos proponemos descubrir un método de desarrollo llamado <strong>STRUTS</strong>. Jakarta Struts es un proyecto de la Apache Software Foundation (www.apache.org) cuyo objetivo es proporcionar un marco estándar para el desarrollo de aplicaciones web en Java que respete la arquitectura denominada MVC (Modelo-Vista-Controlador). </p>
 <h2 id="12-el-modelo-mvc">1.2. <span style="color: #4f81bd">El modelo MVC</span></h2>
-<p>El modelo MVC busca separar las capas de presentación, procesamiento y acceso a datos. Una aplicación web que siga este modelo tendrá la siguiente estructura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000363000000855375987C.png" width="434" height="67" style="display:inline-block; margin:4px;width:11.471cm;height:1.76cm;" class="odt-zoomable" data-zoom-src="images/1000000000000363000000855375987C.png" /></td></tr></table>
+<p>El modelo MVC busca separar las capas de presentación, procesamiento y acceso a los datos. Una aplicación web que respete este modelo tendrá la siguiente arquitectura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000363000000855375987C.png" width="434" height="67" style="display:inline-block; margin:4px;width:11.471cm;height:1.76cm;" class="odt-zoomable" data-zoom-src="images/1000000000000363000000855375987C.png" /></td></tr></table>
 
-<p>Esta arquitectura se denomina arquitectura de tres capas o de tres niveles:</p>
+<p>Esta arquitectura se denomina de tres capas o de tres niveles:</p>
 <ul>
-<li>la interfaz de usuario es la V (la vista)</li>
-<li>la lógica de la aplicación es la C (el controlador)</li>
-<li>las fuentes de datos son la M (el modelo)</li>
+  <li>la interfaz de usuario es la V (la vista)
+  </li>
+  <li>la lógica de aplicación es la C (el controlador)
+  </li>
+  <li>las fuentes de datos son la M (modelo)
+  </li>
 </ul>
-<p><strong>La interfaz de usuario</strong> suele ser un navegador web, pero también puede ser una aplicación independiente que envía solicitudes HTTP al servicio web a través de la red y formatea los resultados que recibe. La <strong>lógica de la aplicación</strong> consiste en scripts que procesan las solicitudes de los usuarios. <strong>La fuente de datos</strong> suele ser una base de datos, pero también puede consistir en simples archivos planos, un directorio LDAP, un servicio web remoto, etc. Al desarrollador le conviene mantener un alto grado de independencia entre estas tres entidades, de modo que, si una de ellas cambia, las otras dos no tengan que cambiar, o solo mínimamente. </p>
-<p>Al aplicar este modelo con servlets y páginas JSP, se obtiene la siguiente arquitectura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004E200000213F96D6913.png" width="625" height="265" style="display:inline-block; margin:4px;width:16.536cm;height:7.024cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E200000213F96D6913.png" /></td></tr></table>
 
-<p>En el bloque [Lógica de la aplicación], distinguimos</p>
+<p><strong>La interfaz de usuario</strong> suele ser un navegador web, pero también puede ser una aplicación independiente que, a través de la red, envía solicitudes HTTP al servicio web y da formato a los resultados que este le devuelve. La <strong>lógica de la aplicación</strong> está formada por los scripts que procesan las solicitudes del usuario. La <strong>fuente de datos</strong> suele ser una base de datos, pero también pueden ser simples archivos planos, un directorio LDAP, un servicio web remoto, etc. Al desarrollador le conviene mantener una gran independencia entre estas tres entidades para que, si una de ellas cambia, las otras dos no tengan que cambiar, o lo hagan mínimamente. </p>
+<p>Cuando se intenta aplicar este modelo con servlets y páginas JSP, se obtiene la siguiente arquitectura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004E200000213F96D6913.png" width="625" height="266" style="display:inline-block; margin:4px;width:16.536cm;height:7.026cm;" class="odt-zoomable" data-zoom-src="images/10000000000004E200000213F96D6913.png" /></td></tr></table>
+
+<p>En el bloque [Logique Applicative], se distingue</p>
 <ul>
-<li>el servlet, que es el punto de entrada de la aplicación y también se denomina <strong>controlador</strong></li>
-<li>el bloque [Clases de negocio], que contiene las clases Java necesarias para la lógica de la aplicación</li>
-<li>el bloque [Clases de acceso a datos], que contiene las clases Java necesarias para recuperar los datos que necesita el servlet, a menudo datos persistentes (base de datos, archivos, servicio web, etc.)</li>
-<li>el bloque de páginas JSP, que constituye las vistas de la aplicación. </li>
+  <li>el servlet, que es la puerta de entrada de la aplicación y al que también se denomina <b>controlador</b>
+  </li>
+  <li>el bloque [Classes métier], que agrupa las clases Java necesarias para la lógica de la aplicación.
+  </li>
+  <li>el bloque [Classes d&#x27;accès aux données], que agrupa las clases Java necesarias para obtener los datos que necesita el servlet, a menudo datos persistentes (BD, archivos, servicio WEB, ...)
+  </li>
+  <li>el bloque de páginas JSP que constituye las vistas de la aplicación. 
+  </li>
 </ul>
-<h2 id="13-un-enfoque-de-desarrollo-mvc-utilizando-servlets-y-paginas-jsp">1.3. <span style="color: #4f81bd">Un enfoque de desarrollo MVC utilizando servlets y páginas JSP</span></h2>
-<p>Hemos definido un enfoque para desarrollar aplicaciones web Java que sigue el modelo MVC descrito anteriormente. Lo repasaremos aquí.</p>
+
+<h2 id="13-un-enfoque-de-desarrollo-mvc-mediante-servlets-y-paginas-jsp">1.3. <span style="color: #4f81bd">Un enfoque de desarrollo MVC mediante servlets y páginas JSP</span></h2>
+<p>Hemos definido un enfoque para el desarrollo de aplicaciones web Java que respeta el modelo MVC anterior. Lo recordamos aquí.</p>
 <ol>
-<li>Comenzaremos definiendo todas las vistas de la aplicación. Estas son las páginas web que se presentan al usuario. Por lo tanto, adoptaremos la perspectiva del usuario al diseñar las vistas. Hay tres tipos de vistas:<ul>
-<li>el formulario de entrada, que se utiliza para obtener información del usuario. Este formulario suele incluir un botón para enviar la información introducida al servidor.</li>
-<li>la página de respuesta, que solo sirve para proporcionar información al usuario. A menudo incluye un enlace que permite al usuario continuar utilizando la aplicación en otra página.</li>
-<li>la página mixta: el servlet ha enviado al cliente una página que contiene información generada por él. El cliente utilizará esta misma página para proporcionar información adicional al servlet.</li>
-</ul>
-</li>
-</ol>
-<ol start="2">
-  <li>Cada vista generará una página JSP. Para cada una de ellas:
+  <li>Comenzaremos por definir todas las vistas de la aplicación. Estas son las páginas web que se muestran al usuario. Por lo tanto, nos pondremos en su lugar para diseñar las vistas. Se distinguen tres tipos de vistas:
     <ul>
-      <li>diseñaremos el diseño de la página
+      <li>el formulario de entrada, cuyo objetivo es obtener información del usuario. Este suele disponer de un botón para enviar la información introducida al servidor.
       </li>
-      <li>determinaremos qué partes de la misma son dinámicas:
+      <li>la página de respuesta, que solo sirve para proporcionar información al usuario. A menudo cuenta con un enlace que permite al usuario continuar con la aplicación en otra página.
+      </li>
+      <li>la página mixta: el servlet ha enviado al cliente una página que contiene información generada por él. Esa misma página servirá al cliente para proporcionar al servlet otra información.
+      </li>
+    </ul>
+  </li>
+</ol>
+
+<ol start="2">
+  <li>Cada vista dará lugar a una página JSP. Para cada una de ellas:
+    <ul>
+      <li>se definirá el aspecto de la página
+      </li>
+      <li>se determinarán cuáles son las partes dinámicas de la misma:
         <ul>
-          <li>la información destinada al usuario, que el servlet debe proporcionar como parámetros a la vista JSP
+          <li>la información destinada al usuario que deberá proporcionar el servlet como parámetros a la vista JSP
           </li>
-          <li>los datos de entrada que deben transmitirse al servlet para su procesamiento. Estos datos deben formar parte de un formulario HTML.
+          <li>los datos introducidos que deberán transmitirse al servlet para su procesamiento. Estos deberán formar parte de un formulario HTML.
           </li>
         </ul>
       </li>
@@ -766,85 +782,85 @@
 </ol>
 
 <ol start="3">
-  <li>Podemos esquematizar las entradas y salidas de cada vista 
+  <li>Se pueden esquematizar las E/S de cada vista 
   </li>
 </ol>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002EC0000006DC9254038.png" width="374" height="55" style="display:inline-block; margin:4px;width:9.895cm;height:1.443cm;" class="odt-zoomable" data-zoom-src="images/10000000000002EC0000006DC9254038.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002EC0000006DC9254038.png" width="374" height="55" style="display:inline-block; margin:4px;width:9.895cm;height:1.443cm;" class="odt-zoomable" data-zoom-src="images/10000000000002EC0000006DC9254038.png" /></td></tr></table>
 
 <ol>
     <ul>
-      <li>Las entradas son los datos que el servlet debe proporcionar a la página JSP, ya sea en la solicitud o en la sesión. 
+      <li>las entradas son los datos que deberá proporcionar el servlet a la página JSP, ya sea en la solicitud (request) o en la sesión (session). 
       </li>
-      <li>Las salidas son los datos que la página JSP debe proporcionar al servlet. Forman parte de un formulario HTML, y el servlet los recuperará mediante una operación como <b>request.getParameter(...)</b>.
+      <li>Las salidas son los datos que deberá proporcionar la página JSP al servlet. Forman parte de un formulario HTML y el servlet los recuperará mediante una operación del tipo <b>request.getparameter(...)</b>.
       </li>
     </ul>
 </ol>
 
-<ol>
-  <li>Escribiremos el código Java/JSP para cada vista. Por lo general, tendrá la siguiente forma:
+<ol start="4">
+  <li>Escribiremos el código Java/JSP de cada vista. Por lo general, tendrá la siguiente forma:
   </li>
 </ol>
 
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">&lt;</span>%@ page ... %&gt;    // importations de classes le plus souvent
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">&lt;</span>%@ page ... %&gt;    // importaciones de clases más frecuentes
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">&lt;</span>%!
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    // variables d&#39;instance de la page JSP (=globales)
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    // nécessaire que si la page JSP a des méthodes partageant des variables (rare)    
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>     // variables de instancia de la página JSP (=globales)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>     // necesario solo si la página JSP tiene métodos que comparten variables (poco frecuente)     
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ...    
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>%&gt;
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="err">&lt;</span>%
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    // récupération des données envoyées par la servlet
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    // soit dans la requête (request) soit dans la session (session)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>     // recuperación de los datos enviados por el servlet
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>     // ya sea en la solicitud (request) o en la sesión (session)
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    ...
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>%&gt;
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>...
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        // on cherchera ici à minimiser le code java
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>         // aquí se intentará minimizar el código Java
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
 <ol start="5">
-  <li>A continuación, podemos pasar a las pruebas iniciales. El método de implementación que se explica a continuación es específico del servidor Tomcat:
+  <li>A continuación, podemos pasar a las primeras pruebas. El método de implementación que se explica a continuación es específico del servidor Tomcat:
   </li>
 </ol>
 
 <ol>
     <ul>
-      <li>El contexto de la aplicación debe crearse en el archivo<b> server.xml </b>de Tomcat. Podemos empezar por probar este contexto. Sea <b>C </b>este contexto y <b>DC </b>la carpeta asociada a él. Crearemos un archivo estático <b>llamado test.html </b>y lo colocaremos en la carpeta <b>DC</b>. Tras iniciar Tomcat, solicitaremos la URL<b> http://localhost:8080/DC/test.html </b>en un navegador.
+      <li>el contexto de la aplicación debe crearse en el archivo <b>server.xml </b>de Tomcat. Podemos empezar por probar este contexto. Sea <b>C </b>este contexto y <b>DC </b>la carpeta asociada al mismo. Crearemos un archivo estático <b>test.html </b>que colocaremos en la carpeta <b>DC</b>. Tras iniciar Tomcat, accederemos con un navegador a URL <b>http://localhost:8080/DC/test.html</b>.
       </li>
-      <li>Se puede probar cualquier página JSP. Si una página JSP se llama <b>formulaire.jsp</b>, solicitaremos la URL<b> http://localhost:8080/DC/formulaire.jsp </b>en un navegador. La página JSP espera valores del servlet que la invoca. En este caso, la estamos llamando directamente, por lo que no recibirá los parámetros esperados. Para garantizar que la prueba siga siendo posible, inicializaremos manualmente los parámetros esperados en la página JSP utilizando constantes. Estas pruebas iniciales verifican que las páginas JSP sean sintácticamente correctas.
+      <li>Se puede probar cada página JSP. Si una página JSP se llama <b>formulaire.jsp</b>, se solicitará con un navegador la página URL <b>http://localhost:8080/DC/formulaire.jsp</b>. La página JSP espera valores del servlet que la llama. Aquí se llama directamente, por lo que no recibirá los parámetros esperados. Para que las pruebas sean posibles de todos modos, inicializaremos nosotros mismos en la página JSP los parámetros esperados con constantes. Estas primeras pruebas permiten verificar que las páginas JSP son sintácticamente correctas.
       </li>
     </ul>
 </ol>
 
 <ol start="6">
-  <li>A continuación, escribimos el código del servlet. Tiene dos métodos distintos:
+  <li>A continuación, escribimos el código del servlet. Este tiene dos métodos bien diferenciados:
   </li>
 </ol>
 
 <ol>
     <ul>
-      <li>el método <b>init</b>, que se utiliza para:
+      <li>el método <b>init, </b>que sirve para:
         <ul>
-          <li>recuperar los parámetros de configuración de la aplicación desde su archivo<b> web.xml</b>
+          <li>recuperar los parámetros de configuración de la aplicación en el archivo <b>web.xml </b>de la misma
           </li>
-          <li>crear, si es necesario, instancias de clases de negocio que se necesitarán más adelante
+          <li>crear, si es necesario, instancias de clases de negocio que se utilizarán posteriormente
           </li>
-          <li>gestionar cualquier lista de errores de inicialización que se devolverá a los futuros usuarios de la aplicación. Esta gestión de errores puede incluso incluir el envío de un correo electrónico al administrador de la aplicación para notificarle un fallo
+          <li>gestionar una posible lista de errores de inicialización que se devolverá a los futuros usuarios de la aplicación. Esta gestión de errores puede llegar hasta el envío de un correo electrónico al administrador de la aplicación para avisarle de un fallo
           </li>
         </ul>
       </li>
-      <li>el método <b>doGet </b>o <b>doPost</b>, dependiendo de cómo el servlet reciba los parámetros de sus clientes. Si el servlet gestiona varios formularios, es una buena práctica que cada formulario envíe información que lo identifique de forma única. Esto se puede hacer utilizando un atributo oculto en el formulario del tipo <b>&lt;input type=&quot;hidden&quot; name=&quot;action&quot; value=&quot;...&quot;&gt;</b>. El servlet puede comenzar leyendo el valor de este parámetro y, a continuación, delegar el procesamiento de la solicitud a un método interno privado responsable de gestionar este tipo de solicitud.
+      <li>el método <b>doGet </b>o <b>doPost, </b>dependiendo de cómo reciba el servlet sus parámetros de sus clients. Si el servlet gestiona varios formularios, es recomendable que cada uno de ellos envíe una información que lo identifique de forma única. Esto se puede hacer mediante un atributo oculto en el formulario del tipo <b>&lt;input type=&quot;hidden&quot; name=&quot;action&quot; value=&quot;...&quot;&gt;</b>. El servlet puede empezar por leer el valor de este parámetro y, a continuación, delegar el procesamiento de la solicitud a un método privado interno encargado de gestionar este tipo de solicitudes.
       </li>
-      <li>Debes evitar incluir lógica de negocio en el servlet en la medida de lo posible. No es para eso para lo que está diseñado. El servlet actúa como una especie de jefe de equipo (controlador) que recibe solicitudes de sus clientes (clientes web) y hace que las ejecuten las entidades más adecuadas (las clases de negocio). Al escribir el servlet, definirá la interfaz de las clases de negocio que se van a crear (constructores, métodos). Esto se aplica si es necesario crear estas clases de negocio. Si ya existen, entonces el servlet debe adaptarse a la interfaz existente.
+      <li>Se evitará en la medida de lo posible incluir código de negocio en el servlet. No está diseñado para eso. El servlet es una especie de jefe de equipo (controlador) que recibe solicitudes de sus clients (clients web) y las hace ejecutar por las personas más adecuadas (las clases de negocio). Al escribir el servlet, se determinará la interfaz de las clases de negocio que hay que escribir (constructores, métodos). Esto si dichas clases de negocio están por crear. Si ya existen, entonces el servlet debe adaptarse a la interfaz existente.
       </li>
-      <li>El código del servlet se compilará.
+      <li>Se compilará el código del servlet.
       </li>
     </ul>
 </ol>
 
-<ol start="7">
-  <li>Escribiremos el esqueleto de las clases de negocio requeridas por el servlet. Por ejemplo, si el servlet utiliza un objeto de tipo <b>proxyArticles </b>y esta clase debe tener un método <b>getCodes </b>que devuelva una lista (ArrayList) de cadenas de caracteres, inicialmente podemos escribir simplemente:
+<ol>
+  <li>Se escribirá el esqueleto de las clases de negocio necesarias para el servlet. Por ejemplo, si el servlet utiliza un objeto de tipo <b>proxyArticles </b>y esta clase debe tener un método <b>getCodes</b> que devuelva una lista (ArrayList) de cadenas de caracteres, en un primer momento basta con escribir:
   </li>
 </ol>
 
@@ -858,114 +874,115 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">}</span>
 </code></pre></div>
 <ol>
-  <li>Ahora podemos pasar a probar el servlet.
+  <li>A continuación, se puede pasar a las pruebas del servlet.
   </li>
 </ol>
 
 <ol>
     <ul>
-      <li>Es necesario crear el archivo de configuración<b> web.xml </b>de la aplicación. Debe contener toda la información que espera el método <b>init</b> del servlet (&lt;init-param&gt;). Además, establecemos la URL a través de la cual se accederá al servlet principal (&lt;servlet-mapping&gt;).
+      <li>Se debe crear el archivo de configuración <b>web.xml </b>de la aplicación. Debe contener toda la información que espera el método <b>init </b>del servlet (&lt;init-param&gt;). Además, se configura el URL a través del cual se accederá al servlet principal (&lt;servlet-mapping&gt;).
       </li>
       <li>Todas las clases necesarias (servlet, clases de negocio) se colocan en <b>WEB-INF/classes</b>.
       </li>
-      <li>Todas las bibliotecas de clases necesarias (.jar) se colocan en <b>WEB-INF/lib. </b>Estas bibliotecas pueden contener clases de negocio, controladores JDBC, etc.
+      <li>Todas las bibliotecas de clases (.jar) necesarias se colocan en <b>WEB-INF/lib. </b>Estas bibliotecas pueden contener clases de negocio, controladores JDBC, etc.
       </li>
-      <li>Las vistas JSP se colocan en la raíz de la aplicación o en una carpeta dedicada. Lo mismo se aplica a otros recursos (HTML, imágenes, audio, vídeos, etc.).
+      <li>Las vistas JSP se colocan en la raíz de la aplicación o en una carpeta propia. Se hace lo mismo con los demás recursos (html, imágenes, sonido, vídeos, ...)
       </li>
-      <li>Una vez hecho esto, se prueba la aplicación y se corrigen los errores iniciales. Al final de esta fase, la arquitectura de la aplicación está operativa. Esta fase de pruebas puede resultar complicada, ya que Tomcat no dispone de ninguna herramienta de depuración. Para ello, sería necesario integrar Tomcat en una herramienta de desarrollo (JBuilder Developer, Sun One Studio, etc.). Se pueden utilizar sentencias<b> System.out.println(&quot;....&quot;)</b>, que escriben en la consola de Tomcat. Lo primero que hay que comprobar es que el método <b>init </b>recupere correctamente todos los datos del archivo<b> web.xml</b>. Para ello, podemos escribir los valores de estos parámetros en la ventana de Tomcat. Del mismo modo, verificaremos que los métodos <b>doGet </b>y <b>doPost </b>recuperen correctamente los parámetros de los distintos formularios HTML de la aplicación.
+      <li>Una vez hecho esto, se prueba la aplicación y se corrigen los primeros errores. Al final de esta fase, la arquitectura de la aplicación está operativa. Esta fase de pruebas puede resultar complicada, ya que no se dispone de herramientas de depuración con Tomcat. Para ello, sería necesario que Tomcat estuviera integrado en una herramienta de desarrollo (JBuilder Developer, Sun One Studio, etc.). Podemos ayudarnos de las instrucciones <b>System.out.println(&quot;....&quot;) </b>que escriben en la ventana de Tomcat. Lo primero que hay que comprobar es que el método <b>init </b>recupere correctamente todos los datos procedentes del archivo <b>web.xml</b>. Para ello, se puede escribir el valor de estos en la ventana de Tomcat. Se comprobará de la misma manera que los métodos <b>doGet </b>y <b>doPost </b>recuperan correctamente los parámetros de los diferentes formularios HTML de la aplicación.
       </li>
     </ul>
 </ol>
 
-<p>Escribimos las clases de negocio requeridas por el servlet. Esto suele implicar el desarrollo estándar de una clase Java, que normalmente es independiente de cualquier aplicación web. Primero se probará fuera de este entorno, por ejemplo, con una aplicación de consola. Una vez escrita una clase de negocio, podemos integrarla en la arquitectura de implementación de la aplicación web y comprobar su correcta integración en ella. Este proceso se repite para cada clase de negocio.</p>
-<h2 id="14-el-enfoque-de-desarrollo-de-struts">1.4. <span style="color: #4f81bd">El enfoque de desarrollo de STRUTS</span></h2>
-<p>Los creadores de la metodología STRUTS buscaban definir un método de desarrollo estándar que se ajustara a la arquitectura MVC para aplicaciones web escritas en Java. El proyecto STRUTS tiene dos aspectos:</p>
+<p>Se escriben las clases de negocio que necesita el servlet. Se trata, por lo general, del desarrollo clásico de una clase Java, que suele ser independiente de cualquier aplicación web. En primer lugar, se probará fuera de este entorno con una aplicación de consola, por ejemplo. Una vez escrita una clase de negocio, se puede integrar en la arquitectura de implementación de la aplicación web y comprobar su correcta integración en la misma. Se procederá de esta manera para cada clase de negocio.</p>
+<h2 id="14-el-proceso-de-desarrollo-struts">1.4. <span style="color: #4f81bd">El proceso de desarrollo STRUTS</span></h2>
+<p>Los creadores de la metodología STRUTS han tratado de definir un método de desarrollo estándar que respete la arquitectura MVC para las aplicaciones web escritas en Java. El proyecto STRUTS tiene dos aspectos:</p>
 <ul>
   <li>el método de desarrollo. Veremos que es bastante similar al descrito anteriormente para los servlets y las páginas JSP
   </li>
-  <li>las herramientas que nos permiten aplicar este método de desarrollo. Se trata de bibliotecas de clases Java disponibles en el sitio web de la Fundación Apache (www.apache.org).
+  <li>las herramientas que nos permiten aplicar este método de desarrollo. Se trata de bibliotecas de clases Java que se pueden encontrar en el sitio web de la Fundación Apache (www.apache.org).
   </li>
 </ul>
+
 <h3 id="141-el-metodo-de-desarrollo">1.4.1. <span style="color: #4f81bd">El método de desarrollo</span></h3>
 <p>La arquitectura MVC utilizada por STRUTS es la siguiente:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000565000002389752E5C0.png" width="643" height="264" style="display:inline-block; margin:4px;width:17cm;height:6.992cm;" class="odt-zoomable" data-zoom-src="images/1000000000000565000002389752E5C0.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000565000002389752E5C0.png" width="643" height="264" style="display:inline-block; margin:4px;width:17cm;height:6.99cm;" class="odt-zoomable" data-zoom-src="images/1000000000000565000002389752E5C0.png" /></td></tr></table>
 
 <ul>
-  <li>El controlador es el corazón de la aplicación. Todas las solicitudes del cliente pasan por él. Se trata de un servlet genérico proporcionado por STRUTS. En algunos casos, puede que sea necesario ampliarlo. Para casos sencillos, esto no es necesario. Este servlet genérico recupera la información que necesita de un archivo que suele llamarse <b>struts-config.xml</b>.
+  <li>El controlador es el núcleo de la aplicación. Todas las solicitudes del cliente pasan por él. Se trata de un servlet genérico proporcionado por STRUTS. En algunos casos, puede ser necesario derivarla. Para los casos sencillos, no es necesario. Este servlet genérico toma la información que necesita de un archivo que suele llamarse <b>struts-config.xml</b>.
   </li>
-  <li>Si la solicitud del cliente contiene parámetros de formulario, estos se colocan en un objeto <b>Bean</b>. Se dice que una clase es de tipo<b> Bean </b>si sigue las reglas de construcción que veremos más adelante. Los objetos <b>Bean </b>creados a lo largo del tiempo se almacenan en la sesión o en la solicitud del cliente. Esta configuración es configurable. No es necesario volver a crearlos si ya se han creado.
+  <li>Si la solicitud del cliente contiene parámetros de formulario, estos se colocan en un objeto <b>Bean</b>. Se dice que una clase es de tipo <b>bean </b>si cumple unas reglas de construcción que veremos más adelante. Los objetos <b>bean </b>creados a lo largo del tiempo se almacenan en la sesión o en la solicitud del cliente. Este punto es configurable. No es necesario volver a crearlos si ya se han creado.
   </li>
-  <li>En el archivo de configuración<b> struts-config.html</b>, cada URL que debe procesar el programa (y que, por lo tanto, no corresponde a una vista JSP que se pueda solicitar directamente) se asocia a cierta información:
+  <li>en el archivo de configuración <b>struts-config.html</b>, a cada URL que deba ser procesada por el programa (y que, por lo tanto, no corresponde a una vista JSP que se pudiera solicitar directamente) se le asocia cierta información:
     <ul>
-      <li>el <b>nombre de la clase de tipo Action </b>responsable de procesar la solicitud. Aquí, de nuevo, el objeto <b>Action</b> instanciado puede almacenarse en la sesión o en la solicitud.
+      <li>el <b>nombre de la clase </b>de tipo <b>Action </b>encargada de procesar la solicitud. En este caso también, el objeto <b>Action </b>instanciado puede conservarse en la sesión o en la solicitud.
       </li>
-      <li>Si la URL solicitada está parametrizada (como cuando se envía un formulario al controlador), se especifica el nombre <b>del bean </b>responsable de almacenar los datos del formulario.
+      <li>si la URL solicitada está parametrizada (caso del envío de un formulario al controlador), se indica el nombre del <b>bean </b>encargado de memorizar la información del formulario.
       </li>
     </ul>
   </li>
-  <li>Con esta información proporcionada por su archivo de configuración, al recibir una solicitud de URL de un cliente, el controlador es capaz de determinar si es necesario crear un bean y cuál. Una vez instanciado, el bean puede verificar si los datos que ha almacenado —procedentes del formulario— son válidos o no. El controlador invoca automáticamente un método del bean llamado <b>`validate`</b>. El bean es creado por el desarrollador. Por lo tanto, el desarrollador coloca el código que verifica la validez de los datos del formulario dentro del método <b>validate</b>. Si se determina que los datos no son válidos, el controlador no continuará. Pasará el control a una vista cuyo nombre encuentra en su archivo de configuración. La interacción queda entonces completada. Tenga en cuenta que el desarrollador puede optar por no comprobar la validez del formulario. Esto también se configura en el archivo<b> struts-config.html</b>. En este caso, el controlador no invoca el método <b>validate</b> del bean.
+  <li>Con esta información proporcionada por su archivo de configuración, al recibir una solicitud de URL por parte de un cliente, el controlador es capaz de determinar si hay que crear un bean y cuál. Una vez instanciado, el bean puede verificar si los datos que ha almacenado y que proceden del formulario son válidos o no. El controlador invoca automáticamente un método del bean llamado <b>validate</b>. El bean es creado por el desarrollador. Por lo tanto, este incluye en el método <b>validate </b>el código que comprueba la validez de los datos del formulario. Si los datos resultan inválidos, el controlador no seguirá adelante. Pasará el control a una vista cuyo nombre encontrará en su archivo de configuración. El intercambio habrá finalizado entonces. Cabe señalar que el desarrollador puede solicitar que no se compruebe la validez del formulario. También lo hace en el archivo <b>struts-config.html</b>. En este caso, el controlador no invoca el método <b>validate </b>del bean.
   </li>
-  <li>Si los datos del bean son correctos, si no hay validación o si no hay ningún bean, el controlador pasa el control al objeto <b>Action </b>asociado a la URL. Lo hace llamando al método <b>execute </b>de ese objeto, pasándole la referencia al bean que pueda haber construido. Aquí es donde el desarrollador hace lo que hay que hacer: puede que tenga que llamar a clases de negocio o a clases de acceso a datos. Al final del procesamiento, el objeto <b>Action </b>devuelve al controlador el nombre de la vista que debe enviar como respuesta al cliente.
+  <li>Si los datos del bean son correctos, o si no hay verificación, o si no hay bean, el controlador cede el control al objeto de tipo <b>Action </b>asociado a URL. Lo hace solicitando la ejecución del método <b>execute </b>de dicho objeto, al que transmite la referencia del bean que haya construido. Es aquí donde el desarrollador realiza lo que debe hacer: eventualmente deberá recurrir a clases de negocio o a clases de acceso a datos. Al final del procesamiento, el objeto <b>Action </b>devuelve al controlador el nombre de la vista que debe enviar como respuesta al cliente.
   </li>
-  <li>El controlador envía esta respuesta. La interacción con el cliente ha finalizado.
+  <li>El controlador envía esta respuesta. El intercambio con el cliente ha finalizado.
   </li>
 </ul>
 
-<p>La metodología de desarrollo de STRUTS comienza a tomar forma:</p>
+<p>Empieza a perfilarse la metodología de desarrollo STRUTS:</p>
 <ul>
-  <li>Definición de vistas. Distinguimos entre vistas que son formularios y otras vistas. 
+  <li>la definición de las vistas. Se distingue entre las vistas que son formularios y las demás. 
     <ul>
-      <li>Cada vista de formulario genera una definición en el archivo<b> struts-config.xml</b>. En él se define la siguiente información:
+      <li>Cada vista de formulario da lugar a una definición en el archivo <b>struts-config.xml</b>. En él se define la siguiente información:
         <ul>
-          <li>el nombre de la clase <b>Bean </b>que contendrá los datos del formulario, así como una indicación de si los datos deben validarse o no. Si se requiere validación y se detecta que los datos no son válidos, debe especificarse la vista que se enviará de vuelta al cliente en este caso.
+          <li>el nombre de la clase <b>Bean </b>que contendrá los datos del formulario, así como la indicación de si los datos deben verificarse o no. Si deben verificarse y resultan inválidos, hay que indicar la vista que se enviará al cliente en ese caso.
           </li>
-          <li>El nombre de la clase <b>Action </b>responsable de procesar el formulario.
+          <li>el nombre de la clase <b>Action </b>encargada de procesar el formulario.
           </li>
-          <li>los nombres de todas las vistas que pueden enviarse al cliente una vez que se haya procesado la solicitud. La clase <b>Action </b>seleccionará una de ellas en función del resultado del procesamiento.
+          <li>el nombre de todas las vistas que pueden enviarse al cliente una vez que se haya procesado la solicitud. La clase <b>Action </b>elegirá una de ellas en función del resultado del procesamiento.
           </li>
         </ul>
       </li>
-      <li>Cada vista corresponde a una página JSP. Veremos que en las vistas —especialmente en las vistas de formulario— a veces utilizamos una biblioteca de etiquetas específicas de Struts.
+      <li>Cada vista es objeto de una página JSP. Veremos que en las vistas, especialmente en las vistas de formulario, a veces se utiliza una biblioteca de etiquetas propias de Struts.
       </li>
     </ul>
   </li>
-  <li>Escribir las clases JavaBean correspondientes a las vistas de formulario
+  <li>la escritura de las clases JavaBean correspondientes a las vistas de formulario
   </li>
-  <li>Escribir las clases <b>Action </b>encargadas de procesar los formularios
+  <li>la escritura de las clases <b>Action </b>encargadas de procesar los formularios
   </li>
-  <li>Escribir cualquier clase de lógica de negocio o de acceso a datos
+  <li>la escritura de las posibles clases de negocio o de acceso a datos
   </li>
 </ul>
 
-<h3 id="142-herramientas-de-desarrollo-de-struts">1.4.2. <span style="color: #4f81bd"><strong><span style="color: #4f81bd"> Herramientas de desarrollo de STRUTS</span></strong></span></h3>
-<p>El proyecto Struts es uno de los proyectos de la Apache Software Foundation. Varios de estos proyectos se agrupan bajo el nombre <strong>de Jakarta</strong> y están disponibles en la URL <strong>http://jakarta.apache.org</strong>:</p>
+<h3 id="142-las-herramientas-de-desarrollo-struts">1.4.2. <span style="color: #4f81bd">Las herramientas de desarrollo STRUTS</span></h3>
+<p>El proyecto STRUTS es uno de los proyectos de la Apache Software Foundation. Varios de estos proyectos se agrupan bajo la denominación <strong>Jakarta</strong> y están disponibles en URL <strong>http://jakarta.apache.org</strong>:</p>
 <p><img src="images/10000000000002C8000000D4911DDA01.png" width="680" height="202" style="width:17.988cm;height:5.355cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C8000000D4911DDA01.png" /></p>
 <p>Se recomienda leer esta página. Muchos de los proyectos son de interés para los desarrolladores de Java. Si seguimos el enlace <strong>de Struts</strong> anterior, llegamos a la página de inicio del proyecto:</p>
 <p><img src="images/10000000000003B7000000BD16CDB975.png" width="680" height="135" style="width:17.988cm;height:3.575cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003B7000000BD16CDB975.png" /></p>
-<p>Aquí también se recomienda leer la página de inicio. Para descargar las bibliotecas Java de Struts, siga el enlace <strong>«Binarios»</strong> de arriba:</p>
+<p>Aquí también se recomienda leer la página de inicio. Para descargar las bibliotecas Java de Struts, seguimos el enlace <strong>Binaries</strong> anterior:</p>
 <p><img src="images/10000000000001280000009E44DCBC46.png" width="296" height="158" style="width:7.83cm;height:4.18cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001280000009E44DCBC46.png" /></p>
-<p>Los usuarios de Windows deben utilizar el enlace 1.1.zip; los usuarios de Unix, el enlace 1.1.tar.gz (noviembre de 2003). Una vez descomprimido el archivo 1.1.zip, verás la siguiente estructura de directorios:</p>
+<p>Para el entorno Windows, utilizaremos el enlace 1.1.zip y 1.1.tar.gz para el entorno Unix (noviembre de 2003). Una vez descomprimido el archivo 1.1.zip, obtenemos la siguiente estructura de directorios:</p>
 <p><img src="images/10000000000001210000009C6783922C.png" width="289" height="156" style="width:7.645cm;height:4.128cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001210000009C6783922C.png" /></p>
-<p>Esta estructura de directorios contiene las bibliotecas de clases Java necesarias para el desarrollo con Struts. Estas se almacenan en archivos .jar o .war, que son similares a los archivos .zip. Se pueden abrir utilizando las mismas utilidades. La mayoría de las bibliotecas necesarias se encuentran en la carpeta <strong>lib</strong> anterior:</p>
+<p>En esta estructura de directorios se encuentran las bibliotecas de clases Java necesarias para el desarrollo STRUTS. Estas se encuentran en archivos .jar o .war, archivos análogos a los archivos .zip. Se pueden abrir con las mismas utilidades. La mayoría de las bibliotecas necesarias se encuentran en la carpeta <strong>lib</strong> mencionada anteriormente:</p>
 <p><img src="images/1000000000000155000001C6FB537612.png" width="341" height="454" style="width:9.021cm;height:12.01cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000155000001C6FB537612.png" /></p>
-<p>Además de las bibliotecas de clases .jar, hay archivos .dtd (Document Type Definition) que contienen reglas de validación para archivos XML. Un archivo XML puede hacer referencia a uno de estos archivos DTD en su contenido. El programa (denominado <strong>analizador sintáctico</strong>) que analiza el contenido del archivo XML utilizará las reglas de validación que se encuentran en el archivo DTD al que se hace referencia para determinar si el archivo XML es sintácticamente correcto. Por ejemplo, el archivo <strong>struts-config_1_1.dtd</strong> define las reglas para construir el archivo de configuración <strong>struts-config.xml</strong> para la versión 1.1 de Struts.</p>
-<p>Veamos ahora dónde colocar los distintos elementos de la estructura de directorios de Struts para implementar una aplicación Struts en el servidor Tomcat.</p>
+<p>Además de las bibliotecas de clases .jar, hay archivos .dtd (Document Type Definition) que contienen reglas de validez para los archivos XML. Un archivo XML puede hacer referencia en su contenido a un archivo de este tipo, DTD. El programa (denominado <strong>analizador</strong>) que analiza el contenido del archivo XML utilizará las reglas de validez encontradas en el archivo DTD al que se hace referencia para determinar si el archivo XML es sintácticamente correcto. Así, por ejemplo, el archivo <strong>struts-config_1_1.dtd</strong> establece las reglas de construcción del archivo de configuración <strong>struts-config.xml</strong> para Struts 1.1 version.</p>
+<p>Veamos ahora dónde colocar los diferentes elementos del árbol de Struts para implementar una aplicación Struts en el servidor Tomcat.</p>
 <h2 id="15-implementacion-de-una-aplicacion-struts">1.5. <span style="color: #4f81bd">Implementación de una aplicación Struts</span></h2>
-<p>Una aplicación Struts es una aplicación web como cualquier otra. Por lo tanto, sigue las reglas de implementación del contenedor en el que se ejecuta. En este caso, una aplicación —que llamaremos strutspersonne— se ejecutará en un servidor Tomcat versión 4.x. El procedimiento de implementación para Tomcat versión 5.x se incluye en el apéndice. Aquí, seguiremos las reglas de implementación para Tomcat 4.x:</p>
+<p>Una aplicación Struts es una aplicación web como cualquier otra. Por lo tanto, sigue  las reglas de implementación del contenedor en el que se ejecuta. En este caso, una aplicación, a la que llamaremos <strong>strutspersonne</strong>, se ejecutará en un servidor Tomcat  version 4.x. En el anexo se incluye el procedimiento de implementación para Tomcat version 5.x. Aquí seguimos las reglas de implementación de Tomcat 4.x:</p>
 <ol>
-  <li>Definimos el contexto <b>strutspersonne </b>en el archivo de configuración<b> server.xml </b>de Tomcat:
+  <li>Definimos el contexto <b>strutspersonne </b>en el archivo de configuración <b>server.xml </b>de Tomcat:
   </li>
 </ol>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">                </span><span class="nt">&lt;Context</span><span class="w"> </span><span class="na">path=</span><span class="s">&quot;/strutspersonne&quot;</span><span class="w"> </span><span class="na">docBase=</span><span class="s">&quot;e:/data/serge/web/struts/personne&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </code></pre></div>
-<p>Una vez hecho esto, reiniciamos Tomcat si es necesario para que tenga en cuenta el nuevo contexto. Podemos verificar la validez del contexto solicitando la URL <strong>http://localhost:8080/strutspersonne</strong>:</p>
+<p>Una vez hecho esto, reiniciamos Tomcat para que tenga en cuenta el nuevo contexto. Podemos comprobar la validez del contexto solicitando el URL <strong>http://localhost:8080/strutspersonne</strong>:</p>
 <p><img src="images/10000000000001BD000000D7528F00B9.png" width="445" height="215" style="width:11.772cm;height:5.689cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BD000000D7528F00B9.png" /></p>
-<p>Si no aparece una página de error, el contexto es correcto.</p>
+<p>Si no aparece una página de error, significa que el contexto es correcto.</p>
 <ol start="2">
-  <li>Creamos la subcarpeta <b>WEB-INF </b>en la carpeta física asociada al contexto <b>strutspersonne</b>.
+  <li>Creamos en la carpeta física asociada al contexto <b>strutspersonne </b>la subcarpeta <b>WEB-INF</b>.
   </li>
-  <li>En la carpeta WEB-INF de la aplicación, definimos el archivo de configuración<b> web.xml </b>de la aplicación:
+  <li>En la carpeta WEB-INF de la aplicación, definimos el archivo de configuración <b>web.xml </b>de la aplicación:
   </li>
 </ol>
 
@@ -994,29 +1011,29 @@
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="nt">&lt;/web-app&gt;</span>
 </code></pre></div>
 <ul>
-  <li>La clase controladora (servlet) de la aplicación es una clase Struts predefinida llamada <b>ActionServlet</b>. Se encuentra en el archivo<b> struts.jar</b>. Para asegurarnos de que Tomcat pueda encontrar esta clase, colocaremos <b>struts.jar </b>en la carpeta<b> &lt;tomcat&gt;\common\lib</b>, que es una de las carpetas que Tomcat busca cuando busca clases. De hecho, colocaremos allí todos los archivos .jar que se encuentran en la carpeta<b> &lt;struts&gt;\lib</b>, donde <b>&lt;struts&gt; </b>es la carpeta raíz del árbol de directorios de Struts. 
+  <li>La clase del controlador (servlet) de la aplicación es una clase predefinida de Struts, llamada <b>ActionServlet</b>. Se encuentra en el archivo <b>struts.jar</b>. Para que Tomcat pueda encontrar esta clase, colocaremos <b>struts.jar </b>en la carpeta <b>&lt;tomcat&gt;\common\lib, </b>que es una de las carpetas que Tomcat explora cuando busca clases. De hecho, colocaremos allí todos los archivos .jar que se encuentren en la carpeta <b>&lt;struts&gt;\lib, </b>donde <b>&lt;struts&gt; </b>es la carpeta raíz del árbol de Struts. 
   </li>
 </ul>
 
-<p><img src="images/1000000000000169000000C999526481.png" width="361" height="201" style="width:9.55cm;height:5.316cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000169000000C999526481.png" /></p>
+<p><img src="images/1000000000000169000000C999526481.png" width="361" height="201" style="width:9.55cm;height:5.318cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000169000000C999526481.png" /></p>
 <ul>
-  <li>También colocaremos los archivos <b>struts-el.jar </b>y <b>jstl.jar </b>ubicados en <b>&lt;struts&gt;\contrib\struts-el\lib</b>:
+  <li>También se colocarán los archivos <b>struts-el.jar </b>y <b>jstl.jar </b>que se encuentran en <b>&lt;struts&gt;\contrib\struts-el\lib</b>:
   </li>
 </ul>
 
-<p><img src="images/100000000000017B000000E499EBD4BD.png" width="379" height="228" style="width:10.026cm;height:6.031cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017B000000E499EBD4BD.png" /></p>
+<p><img src="images/100000000000017B000000E499EBD4BD.png" width="379" height="228" style="width:10.026cm;height:6.033cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017B000000E499EBD4BD.png" /></p>
 <ul>
-  <li>Aquí tenemos acceso al servidor web. No siempre es así. Si implementas una aplicación web/Java en un contenedor web que no administras tú mismo, lo mejor es que la aplicación incluya todas las bibliotecas que necesita. Estas deben colocarse en la carpeta <b>WEB-INF/lib</b>, que debes crear.
+  <li>Aquí tenemos acceso al servidor web. No siempre es así. Si se implementa una aplicación web/Java en un contenedor web que no se administra uno mismo, es preferible que la aplicación traiga consigo todas las bibliotecas que necesita. Estas deben colocarse en la carpeta <b>WEB-INF/lib</b>, que hay que crear.
   </li>
-  <li>Hemos visto que el controlador requiere cierta información, que normalmente encuentra en un archivo<b> struts-config.xml </b>ubicado en la misma carpeta que <b>web.xml</b>. De hecho, el nombre de este archivo es configurable. Es el parámetro <b>config</b>, mencionado anteriormente, el que establece este nombre.
+  <li>Hemos indicado que el controlador necesitaba cierta información que normalmente encontraba en un archivo <b>struts-config.xml </b>ubicado en la misma carpeta que <b>web.xml</b>. De hecho, el nombre de este archivo es configurable. Es el parámetro <b>config</b>, mencionado anteriormente, el que establece este nombre.
   </li>
-  <li>La etiqueta<b> &lt;servlet-mapping&gt; </b>indica que se accederá al controlador a través de todas las URL que terminen con el sufijo<b> .do</b>. Esta asignación es requerida por Struts. A continuación, estas URL serán filtradas por el controlador, que solo aceptará las URL declaradas en su archivo de configuración<b> struts-config.xml</b>
+  <li>La etiqueta <b>&lt;servlet-mapping&gt; </b>indica que se accederá al controlador a través de todos los URL que terminen con el sufijo <b>.do</b>.  Esta asociación es requerida por Struts. A continuación, estas URL serán filtradas por el controlador, que solo aceptará las URL declaradas en su archivo de configuración <b>struts-config.xml</b>
   </li>
 </ul>
 
 <p>Por ahora, nuestro archivo <strong>web.xml</strong> es suficiente.</p>
-<ol>
-  <li>Solicitaremos la URL <b>/main.do </b>desde la aplicación <b>strutspersonne</b>. Según el archivo<b> web.xml </b>anterior, esta URL se pasará al servlet<b> org.apache.struts.action. </b>Se instanciará la clase <b>ActionServlet </b>y se llamará a su método <b>init</b>. Este método intenta leer el archivo de configuración definido por el parámetro <b>config</b>. Por lo tanto, este archivo debe existir. Creamos el siguiente archivo<b> struts-config.xml</b>:
+<ol start="5">
+  <li>Vamos a solicitar el URL <b>/main.do </b>a la aplicación <b>strutspersonne</b>. Según el archivo <b>web.xml </b>anterior, este URL se transmitirá al servlet <b>org.apache.struts.action. </b>Se instanciará la clase <b>ActionServlet </b>y se llamará a su método <b>init</b>. Este intenta leer el archivo de configuración definido por el parámetro <b>config</b>. Por lo tanto, este debe existir. Creamos el siguiente archivo <b>struts-config.xml</b>:
   </li>
 </ol>
 
@@ -1036,19 +1053,19 @@
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nt">&lt;/action-mappings&gt;</span>
 <a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nt">&lt;/struts-config&gt;</span>
 </code></pre></div>
-<p>Tenga en cuenta que el archivo DTD de <strong>struts-config.xml</strong> no es el mismo que el de <strong>web.xml</strong>, lo que indica que no tienen la misma estructura. Para cada URL que debe gestionar el controlador, debemos definir una etiqueta <strong>&lt;action&gt;</strong>. Esta etiqueta se utiliza para indicar al controlador qué debe hacer cuando recibe una solicitud para esa URL. Aquí especificamos los siguientes elementos:</p>
+<p>Cabe señalar que el archivo DTD de <strong>struts-config.xml</strong> no es el mismo que el del archivo <strong>web.xml</strong>, lo que indica que no tienen la misma estructura. Para cada URL que el controlador debe gestionar, debemos definir una etiqueta <strong>&lt;action&gt;</strong>. Esta sirve para indicar al controlador qué debe hacer cuando se le solicita este URL. Aquí indicamos los siguientes elementos:</p>
 <ol>
-  <li><b>path=&quot;/main&quot;</b>: define el nombre de la URL configurada por la etiqueta<b> &lt;action&gt;</b>. El sufijo<b> .do </b>está implícito.
+  <li><b>path=&quot;/main&quot;</b>: define el nombre de la acción configurada por la etiqueta <b>&lt;action&gt;</b>. El sufijo <b>.do </b>es implícito.
   </li>
-  <li><b>type=&quot;org.apache.struts.actions.ForwardAction&quot;</b>: define el nombre de la clase <b>Action </b>que debe gestionar la solicitud. Aquí utilizamos una clase <b>Action</b> predefinida en Struts. No hace nada por sí misma y reenvía la solicitud del cliente a la URL especificada en el atributo <b>parameter</b>.
+  <li><b>type=&quot;org.apache.struts.actions.ForwardAction&quot;</b>: define el nombre de la clase <b>Action </b>que debe gestionar la solicitud. Aquí se utiliza una clase <b>Action </b>predefinida en Struts. No hace nada por sí misma y reenvía la solicitud del cliente a la URL indicada en el atributo <b>parameter</b>.
   </li>
-  <li><b>parameter=&quot;/main.html&quot;</b>: el nombre de la URL a la que debe reenviarse la solicitud. En este caso, se trata de un archivo HTML estático.
+  <li><b>parameter=&quot;/main.html&quot;</b>: el nombre del URL al que debe reenviarse la solicitud. En este caso, se trata de un archivo HTML estático.
   </li>
 </ol>
 
-<p>En resumen, cuando el usuario solicite la URL <strong>/main.do,</strong> será redirigido a la URL <strong>/main.html</strong>.</p>
-<ol>
-  <li>El archivo<b> main.html </b>tendrá el siguiente aspecto:
+<p>En resumen, cuando el usuario solicite el URL <strong>/main.do,</strong> obtendrá el URL <strong>/main.html</strong>.</p>
+<ol start="5">
+  <li>El archivo <b>main.html </b>será el siguiente:
   </li>
 </ol>
 
@@ -1061,27 +1078,27 @@
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Este archivo se encuentra en la carpeta de la aplicación <strong>strutspersonne/views</strong>:</p>
+<p>Este archivo se encuentra en la carpeta de la aplicación <strong>strutspersonne/vues</strong>:</p>
 <p><img src="images/10000000000001340000006A304F9E8B.png" width="308" height="106" style="width:8.147cm;height:2.805cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001340000006A304F9E8B.png" /></p>
-<p>Se puede acceder a él directamente a través de la URL <strong>http://localhost:8080/strutspersonne/main.html</strong>:</p>
+<p>Se puede solicitar directamente con el URL <strong>http://localhost:8080/strutspersonne/main.html</strong> :</p>
 <p><img src="images/100000000000021B00000075CAF57BC4.png" width="539" height="117" style="width:14.259cm;height:3.096cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000021B00000075CAF57BC4.png" /></p>
-<p>En este caso, el controlador Struts de la aplicación <strong>no intervino,</strong> ya que solo interviene cuando se solicita una URL del tipo <strong>*.do</strong>. Sin embargo, en este caso, solicitamos la URL <strong>/vues/main.html</strong>.</p>
+<p>En este caso, el controlador Struts de la aplicación <strong>no ha intervenido,</strong> ya que solo interviene si se solicita el URL de tipo <strong>*.do</strong>. Sin embargo, aquí se ha solicitado el URL <strong>/vues/main.html</strong>.</p>
 <ol>
-  <li>El archivo<b> struts-config.xml </b>creado anteriormente debe colocarse en la misma carpeta WEB-INF que el archivo<b> web.xml</b>:
+  <li>El archivo <b>struts-config.xml </b>creado anteriormente debe colocarse en la misma carpeta WEB-INF que el archivo <b>web.xml</b>:
   </li>
 </ol>
 
 <p><img src="images/10000000000001360000004DABBDF95D.png" width="310" height="77" style="width:8.2cm;height:2.037cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001360000004DABBDF95D.png" /></p>
 <ol>
-  <li>Ahora comprobaremos que el controlador de la aplicación <b>strutspersonne </b>funciona correctamente solicitando la URL <b>/main.do </b>tras reiniciar Tomcat si es necesario.
+  <li>Ahora vamos a comprobar el correcto funcionamiento del controlador de la aplicación <b>strutspersonne </b>solicitando el URL <b>/main.do </b>tras haber reiniciado Tomcat, si es necesario.
   </li>
 </ol>
 
 <p><img src="images/10000000000001DE00000074F290CE3D.png" width="478" height="116" style="width:12.645cm;height:3.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DE00000074F290CE3D.png" /></p>
-<p>En este caso, el controlador de Struts intervino, ya que solicitamos una URL del tipo <strong>*.do</strong>. Hemos conseguido acceder correctamente a la página esperada (<strong>main.html</strong>). Ahora disponemos de los componentes básicos para que nuestra aplicación funcione: el contexto <strong>strutspersonne</strong>, los archivos de configuración <strong>web.xml</strong> y <strong>struts-config.xml</strong>, y las bibliotecas de Struts.</p>
-<p>¿Qué habría pasado si hubiéramos solicitado una URL como <strong>/toto.do</strong>? Según el archivo <strong>web.xml</strong> de la aplicación strutspersonne, se llama al controlador Struts para que se encargue de ello. A continuación, comprueba su archivo de configuración <strong>struts-config.html</strong> y no encuentra ninguna configuración para la URL <strong>/toto</strong>. ¿Qué hace entonces? Probemos:</p>
-<p><img src="images/10000000000002C80000014D10E10263.png" width="680" height="318" style="width:17.988cm;height:8.414cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C80000014D10E10263.png" /></p>
-<p>Aparece una página de error, lo cual parece normal. Ahora podemos pasar a escribir una aplicación.</p>
+<p>Aquí ha intervenido el controlador Struts, ya que hemos solicitado un URL de tipo <strong>*.do</strong>. Hemos obtenido correctamente la página esperada (<strong>main.html</strong>). Por lo tanto, disponemos de los elementos básicos para el funcionamiento de nuestra aplicación: el contexto <strong>strutspersonne</strong>, los archivos de configuración <strong>web.xml</strong> y <strong>struts-config.xml</strong>, y las bibliotecas Struts.</p>
+<p>¿Qué habría pasado si hubiéramos solicitado un URL de tipo <strong>/toto.do</strong>? Según el archivo <strong>web.xml</strong> de la aplicación strutspersonne, se llama entonces al controlador Struts para procesarlo. Este consulta entonces su archivo de configuración <strong>struts-config.html</strong> y no encuentra ninguna configuración para el URL <strong>/toto</strong>. ¿Qué hace entonces? Probemos:</p>
+<p><img src="images/10000000000002C80000014D10E10263.png" width="680" height="318" style="width:17.988cm;height:8.412cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002C80000014D10E10263.png" /></p>
+<p>Obtenemos una página de errores, lo cual parece normal. Ahora podemos empezar a escribir una aplicación.</p>
 
 
 
